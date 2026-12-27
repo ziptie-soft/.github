@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f6f3"/>
+  <g transform="translate(80 80) scale(2.25)">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#141413"/>
+    <circle cx="15" cy="18.5" r="7.5" stroke="#f7f6f3" stroke-width="2.5" fill="none"/>
+    <path d="M18.5 10 L26.5 10" stroke="#f7f6f3" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="11.5" y="7" width="7" height="6" rx="1.5" fill="#d9480f"/>
+  </g>
+  <text x="166" y="134" font-family="Noto Sans" font-weight="700" font-size="34" fill="#141413" letter-spacing="-0.5">ZipTie Soft</text>
+  <text x="80" y="330" font-family="Noto Sans" font-weight="700" font-size="84" fill="#141413" letter-spacing="-3">Software that</text>
+  <text x="80" y="428" font-family="Noto Sans" font-weight="700" font-size="84" fill="#d9480f" letter-spacing="-3">holds together.</text>
+  <text x="80" y="540" font-family="Noto Sans Mono" font-size="26" fill="#6e6d68">Backend · Web apps · Developer tooling · DevOps</text>
+  <rect x="0" y="618" width="1200" height="12" fill="#d9480f"/>
+</svg>
