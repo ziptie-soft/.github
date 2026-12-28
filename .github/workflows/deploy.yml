@@ -1,6 +1,9 @@
 name: Deploy
 
 # Builds the static site and publishes it to GitHub Pages on every push to main.
+# The same branch is pushed to ziptie-soft/ziptie-soft.github.io (primary, served
+# at the root) and ziptie-soft/.github (mirror under /.github/, plus the org
+# profile README in profile/).
 on:
   push:
     branches: [main]
@@ -38,9 +41,11 @@ jobs:
       - name: Build
         run: mise run build
         env:
-          # Canonical origin and sub-path of the Pages site (custom domain aware).
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Sub-path this repository's Pages site is served from ("" or "/.github").
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Canonical URL shared by every mirror; set the SITE_URL repository
+          # variable when moving to a custom domain (defaults to the org site).
+          SITE_URL: ${{ vars.SITE_URL }}
           # Optional public contact address (repository variable).
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
       - name: Upload Pages artifact

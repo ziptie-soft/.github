@@ -39,15 +39,23 @@ Generated from the same data at build time:
 
 ## Deployment
 
-One-time setup: Pages must use **GitHub Actions** as its source
-(`gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`), and the site
-belongs in the `ziptie-soft.github.io` repository (or behind a custom domain) so
-`robots.txt`, `sitemap.xml` and `llms.txt` are served from the host root.
+The same `main` branch is pushed to two repositories, each deploying with
+`.github/workflows/deploy.yml` on push:
 
-`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push
-to `main`. The site URL and base path come from `actions/configure-pages`, so a
-custom domain (Settings → Pages) needs no code change. Locally, override with
-`SITE_URL` and `BASE_PATH`.
+- `ziptie-soft/ziptie-soft.github.io`: primary site at
+  <https://ziptie-soft.github.io/>, serving `robots.txt`, `sitemap.xml` and
+  `llms.txt` from the root.
+- `ziptie-soft/.github`: mirror at <https://ziptie-soft.github.io/.github/>, plus
+  the organisation profile (`profile/README.md`).
+
+The base path comes from `actions/configure-pages`. Canonical links, JSON-LD and
+the sitemap always point to the primary site, so the mirror is not indexed as
+duplicate content. Moving to a custom domain: set it in Settings → Pages and set
+the `SITE_URL` repository variable in both repositories.
+
+Local `origin` has both repositories as push URLs, so `git push` updates both.
+Pages must use **GitHub Actions** as its source in each repository
+(`gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`).
 
 Optional repository variable `PUBLIC_CONTACT_EMAIL` adds a public `mailto:`
 contact button and JSON-LD contact point.
