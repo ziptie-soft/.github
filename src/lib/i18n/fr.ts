@@ -299,6 +299,7 @@ export const fr: Messages = {
     index: 'Contact',
     title: 'Un problème qui mérite d’être résolu\u00a0?',
     lead: 'Dites-nous ce que vous construisez ou ce qui vous freine. Vous recevrez la réponse d’un ingénieur, pas d’un tunnel de vente.',
+    email: 'Écrivez-nous',
     github: 'Nous contacter sur GitHub',
     org: `${name} sur GitHub`,
   },

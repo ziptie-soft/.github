@@ -11,13 +11,7 @@ import {
   usedBy,
   type Project,
 } from '#lib/data/projects.js';
-import {
-  CONTACT_EMAIL,
-  SINCE,
-  clients,
-  company,
-  contentLicense,
-} from '#lib/data/site.js';
+import { SINCE, clients, company, contentLicense } from '#lib/data/site.js';
 import { t } from '#lib/i18n/index.js';
 import {
   formatCompact,
@@ -70,7 +64,7 @@ const projectLinks = (locale: Locale, p: Project): string => {
 const contactLines = (locale: Locale): string[] => {
   const m = t(locale);
   return [
-    ...(CONTACT_EMAIL ? [`- [${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})`] : []),
+    `- [${m.contact.email}](${absUrl(locale)}#contact)`,
     `- [${m.contact.github}](${company.founder.github})`,
     `- [${m.contact.org}](${company.github})`,
   ];

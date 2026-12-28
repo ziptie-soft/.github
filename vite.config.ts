@@ -21,10 +21,6 @@ export default defineConfig({
   define: {
     // Absolute site URL with trailing slash: canonical links, JSON-LD, sitemap
     __SITE_URL__: JSON.stringify(`${siteOrigin}/`),
-    // Optional public contact address; the mailto link renders only when set
-    __CONTACT_EMAIL__: JSON.stringify(
-      process.env['PUBLIC_CONTACT_EMAIL'] ?? '',
-    ),
   },
   build: {
     assetsInlineLimit: (file) =>

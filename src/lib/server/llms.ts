@@ -6,7 +6,6 @@ import {
   type Project,
 } from '#lib/data/projects.js';
 import {
-  CONTACT_EMAIL,
   SINCE,
   SITE_URL,
   YEARS,
@@ -56,7 +55,7 @@ const licenseLine = (): string =>
   `Content license: [${contentLicense.name}](${contentLicense.url}) — reuse and quote with attribution to ${company.name} (${SITE_URL}). Logos and trademarks are excluded.`;
 
 const contactLines = (): string[] => [
-  ...(CONTACT_EMAIL ? [`- E-mail: ${CONTACT_EMAIL}`] : []),
+  `- E-mail: shown in the contact section of ${SITE_URL}#contact (not published in plain text)`,
   `- GitHub (founder): ${company.founder.github}`,
   `- GitHub (organisation): ${company.github}`,
 ];

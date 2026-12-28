@@ -107,6 +107,8 @@ export interface Messages {
   };
   faq: SectionHead & { items: readonly Faq[] };
   contact: SectionHead & {
+    /** Label of the e-mail button (the address itself is revealed by script). */
+    email: string;
     github: string;
     org: string;
   };

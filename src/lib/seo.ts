@@ -1,11 +1,5 @@
 import { allProjects, type Project } from '#lib/data/projects.js';
-import {
-  CONTACT_EMAIL,
-  SITE_URL,
-  clients,
-  company,
-  contentLicense,
-} from '#lib/data/site.js';
+import { SITE_URL, clients, company, contentLicense } from '#lib/data/site.js';
 import { t } from '#lib/i18n/index.js';
 import { localeInfo, locales, type Locale } from '#lib/i18n/locales.js';
 import { absUrl } from '#lib/urls.js';
@@ -41,17 +35,13 @@ function organization(locale: Locale): Record<string, unknown> {
     'knowsAbout': m.expertise.groups.flatMap((g) => g.items),
     'knowsLanguage': availableLanguage,
     'sameAs': [company.github],
-    ...(CONTACT_EMAIL
-      ? {
-          email: CONTACT_EMAIL,
-          contactPoint: {
-            '@type': 'ContactPoint',
-            'contactType': 'sales',
-            'email': CONTACT_EMAIL,
-            'availableLanguage': availableLanguage,
-          },
-        }
-      : {}),
+    // No e-mail here on purpose (spam harvesting); the contact section has it.
+    'contactPoint': {
+      '@type': 'ContactPoint',
+      'contactType': 'sales',
+      'url': `${SITE_URL}#contact`,
+      'availableLanguage': availableLanguage,
+    },
     'hasOfferCatalog': {
       '@type': 'OfferCatalog',
       'name': m.services.title,

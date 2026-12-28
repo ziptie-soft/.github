@@ -299,6 +299,7 @@ export const es: Messages = {
     index: 'Contacto',
     title: '¿Un problema que merece la pena resolver?',
     lead: 'Basta con una breve descripción de lo que se está construyendo o de lo que lo está frenando. Responde un ingeniero, no un embudo de ventas.',
+    email: 'Escríbanos',
     github: 'Contactar por GitHub',
     org: `${name} en GitHub`,
   },

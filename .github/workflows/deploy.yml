@@ -46,8 +46,6 @@ jobs:
           # Canonical URL shared by every mirror; set the SITE_URL repository
           # variable when moving to a custom domain (defaults to the org site).
           SITE_URL: ${{ vars.SITE_URL }}
-          # Optional public contact address (repository variable).
-          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

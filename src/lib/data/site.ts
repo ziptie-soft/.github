@@ -1,7 +1,17 @@
 /** Language-neutral identity and facts. Translatable copy lives in `#lib/i18n`. */
 
 export const SITE_URL = __SITE_URL__;
-export const CONTACT_EMAIL = __CONTACT_EMAIL__;
+
+/**
+ * Contact e-mail, kept out of every crawlable file: the HTML carries only the
+ * reversed parts and static/contact-email.js assembles the address in the
+ * browser. Never interpolate the full address into markup, JSON-LD, llms.txt
+ * or Markdown.
+ */
+export const contactEmail = {
+  user: 'hello',
+  domain: 'ziptie.software',
+} as const;
 
 export const company = {
   name: 'ZipTie Soft',

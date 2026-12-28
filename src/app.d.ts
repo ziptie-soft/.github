@@ -2,8 +2,6 @@
 declare global {
   /** Absolute site URL with a trailing slash, injected by Vite `define`. */
   const __SITE_URL__: string;
-  /** Public contact e-mail, or an empty string when not configured. */
-  const __CONTACT_EMAIL__: string;
 
   namespace App {
     // interface Error {}

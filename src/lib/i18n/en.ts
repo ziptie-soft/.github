@@ -298,6 +298,7 @@ export const en: Messages = {
     index: 'Contact',
     title: 'Have a problem worth solving?',
     lead: 'Tell us what you are building or what is getting in the way. You will get a reply from an engineer, not a sales pipeline.',
+    email: 'Email us',
     github: 'Reach out on GitHub',
     org: `${name} on GitHub`,
   },

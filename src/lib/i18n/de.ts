@@ -298,6 +298,7 @@ export const de: Messages = {
     index: 'Kontakt',
     title: 'Ein Problem, das sich zu lösen lohnt?',
     lead: 'Erzählen Sie uns, was Sie entwickeln oder was Ihnen im Weg steht. Die Antwort kommt von einem Engineer, nicht aus einer Vertriebspipeline.',
+    email: 'Schreiben Sie uns',
     github: 'Kontakt über GitHub',
     org: `${name} auf GitHub`,
   },
