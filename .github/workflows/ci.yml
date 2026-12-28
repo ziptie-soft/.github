@@ -55,8 +55,11 @@ jobs:
         run: mise run build
       - name: Check SEO artefacts
         run: |
-          for f in index.html 404.html robots.txt sitemap.xml llms.txt llms-full.txt og-image.png; do
+          for f in index.html es/index.html de/index.html fr/index.html work/node-object-hash/index.html 404.html robots.txt sitemap.xml llms.txt llms-full.txt .well-known/llms.txt .well-known/security.txt og-image.png; do
             test -s "build/$f" || { echo "::error::build/$f is missing"; exit 1; }
           done
           grep -q 'application/ld+json' build/index.html
           grep -q 'rel="canonical"' build/index.html
+          grep -q 'hreflang="x-default"' build/index.html
+          grep -q '<html lang="de"' build/de/index.html
+          grep -q 'BreadcrumbList' build/work/node-object-hash/index.html

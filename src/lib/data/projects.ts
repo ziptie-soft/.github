@@ -1,9 +1,34 @@
-/** Open-source portfolio. Curated by hand: what each project does and why it matters. */
+/**
+ * Open-source portfolio: language-neutral facts. Descriptions and highlights
+ * are translated per locale in `#lib/i18n/<locale>.ts` under `projects`.
+ */
+
+export const projectIds = [
+  'node-object-hash',
+  'fastify-metrics',
+  'klopit',
+  'local-decider',
+  'pkg-pages',
+  'plasma-drop',
+  'pinot-noir',
+  'cainary',
+  'quartz-drop',
+  'fast-rbac',
+  'star-forge',
+  'memoru',
+  'calmemo',
+  'hass-airmaster7plus',
+  'fastify-rbac',
+  'gulp-version-append',
+] as const;
+
+export type ProjectId = (typeof projectIds)[number];
 
 export interface Project {
+  /** URL slug and translation key. */
+  id: ProjectId;
   name: string;
   repo: string;
-  description: string;
   /** Technologies, shown as tags. */
   stack: readonly string[];
   /** Primary programming language (schema.org programmingLanguage). */
@@ -11,97 +36,80 @@ export interface Project {
   homepage?: string;
   /** Package on npm, when published there. */
   npm?: string;
-  /** Extra one-liner that explains the impact. */
-  highlight?: string;
 }
 
 const gh = (path: string) => `https://github.com/${path}`;
 
-/** Shown as cards, most impactful first. */
+/** Shown as cards with their own detail pages, most impactful first. */
 export const featured: readonly Project[] = [
   {
+    id: 'node-object-hash',
     name: 'node-object-hash',
     language: 'TypeScript',
     repo: gh('SkeLLLa/node-object-hash'),
     npm: 'node-object-hash',
-    description:
-      'Stable object hashing for Node.js: sorts keys, arrays and nested structures so equal objects always produce the same hash.',
     stack: ['TypeScript', 'Node.js'],
-    highlight:
-      'Used by Gatsby, Plasmo and Netlify · millions of downloads a month',
   },
   {
+    id: 'fastify-metrics',
     name: 'fastify-metrics',
     language: 'TypeScript',
     repo: gh('SkeLLLa/fastify-metrics'),
     npm: 'fastify-metrics',
-    description:
-      'Prometheus metrics exporter for Fastify: request durations, route-level histograms and process metrics with one plugin.',
     stack: ['TypeScript', 'Fastify', 'Prometheus'],
-    highlight:
-      'Used by Supabase, FlowFuse and Lokalise · 1M+ downloads a month',
   },
   {
+    id: 'klopit',
     name: 'kloPIT',
     language: 'TypeScript',
     repo: gh('SkeLLLa/klopit'),
     homepage: 'https://klopit.co.pl/',
-    description:
-      'Polish PIT-38 tax calculator for foreign brokerage income. Imports statements, fetches NBP rates, applies FIFO — entirely in the browser, no data leaves the device.',
     stack: ['SvelteKit', 'TypeScript', 'Local-first'],
-    highlight: 'Privacy-first web app',
   },
   {
+    id: 'local-decider',
     name: 'local-decider',
     language: 'TypeScript',
     repo: gh('ziptie-soft/local-decider'),
     npm: '@ziptie-soft/local-decider',
-    description:
-      'Lets a small local model answer routine coding-agent questions — permission prompts, command risk, model routing — for Claude Code, Codex and others. Shadow by default, fails open.',
     stack: ['TypeScript', 'AI agents'],
   },
   {
+    id: 'pkg-pages',
     name: 'pkg-pages',
     language: 'Shell',
     repo: gh('ziptie-soft/pkg-pages'),
-    description:
-      'GitHub Actions that sign .deb and .rpm packages and publish them as APT and DNF repositories on GitHub Pages, with fail-closed OpenPGP signing.',
     stack: ['GitHub Actions', 'Shell', 'OpenPGP'],
   },
   {
+    id: 'plasma-drop',
     name: 'plasma-drop',
     language: 'Rust',
     repo: gh('SkeLLLa/plasma-drop'),
     homepage: 'https://skellla.github.io/plasma-drop/',
-    description:
-      'Dropdown app launcher for KDE Plasma 6 on Wayland: Yakuake-style toggle for any application you configure.',
     stack: ['Rust', 'KDE Plasma', 'Wayland'],
   },
   {
+    id: 'pinot-noir',
     name: 'pinot-noir',
     language: 'TypeScript',
     repo: gh('SkeLLLa/pinot-noir'),
     npm: 'pinot-noir',
-    description:
-      'Fast Apache Pinot client for Node.js on undici: a safe-escaping sql template tag, multi-stage engine support and connection pooling for real-time analytics.',
     stack: ['TypeScript', 'Node.js', 'Apache Pinot'],
-    highlight: 'Real-time analytics client',
   },
   {
+    id: 'cainary',
     name: 'cainary',
     language: 'Rust',
     repo: gh('SkeLLLa/cainary'),
     homepage: 'https://skellla.github.io/cainary/',
-    description:
-      'Shows what your AI tools and the device monitoring around them track and send, and where it goes. Read-only, offline scanner for macOS and Linux.',
     stack: ['Rust', 'Privacy'],
   },
   {
+    id: 'quartz-drop',
     name: 'quartz-drop',
     language: 'Swift',
     repo: gh('SkeLLLa/quartz-drop'),
-    description:
-      'Quake-style dropdown windows for any Mac app on a global hotkey; the macOS sibling of plasma-drop.',
     stack: ['Swift', 'macOS'],
   },
 ];
@@ -109,84 +117,81 @@ export const featured: readonly Project[] = [
 /** Compact list below the cards. */
 export const more: readonly Project[] = [
   {
+    id: 'fast-rbac',
     name: 'fast-rbac',
     language: 'TypeScript',
     repo: gh('SkeLLLa/fast-rbac'),
     npm: 'fast-rbac',
-    description: 'Fast role-based access control for Node.js and browsers.',
     stack: ['TypeScript'],
   },
   {
+    id: 'star-forge',
     name: 'star-forge',
     language: 'Rust',
     repo: gh('SkeLLLa/star-forge'),
     homepage: 'https://skellla.github.io/star-forge/',
-    description:
-      'Never-blocking shell prompt badges: a caching Rust daemon and a tiny client that always answers before the deadline.',
     stack: ['Rust'],
   },
   {
+    id: 'memoru',
     name: 'memoru',
     language: 'TypeScript',
     repo: gh('SkeLLLa/memoru'),
     npm: 'memoru',
-    description:
-      'Hash-based LRU cache that evicts entries by memory usage instead of time or item count.',
     stack: ['TypeScript'],
   },
   {
+    id: 'calmemo',
     name: 'calmemo',
     language: 'Rust',
     repo: gh('SkeLLLa/calmemo'),
-    description:
-      'Local-first calendar CLI for holidays, vacations and working-day time sheets on iCalendar files.',
     stack: ['Rust'],
   },
   {
+    id: 'hass-airmaster7plus',
     name: 'hass-airmaster7plus',
     language: 'Python',
     repo: gh('SkeLLLa/hass-airmaster7plus'),
-    description:
-      'Home Assistant integration for the AirMaster 7 Plus air quality monitor.',
     stack: ['Python', 'Home Assistant'],
   },
   {
+    id: 'fastify-rbac',
     name: 'fastify-rbac',
     language: 'TypeScript',
     repo: gh('SkeLLLa/fastify-rbac'),
     npm: 'fastify-rbac',
-    description: 'Role-based access control plugin for Fastify.',
     stack: ['TypeScript', 'Fastify'],
   },
   {
+    id: 'gulp-version-append',
     name: 'gulp-version-append',
     language: 'JavaScript',
     repo: gh('SkeLLLa/gulp-version-append'),
     npm: 'gulp-version-append',
-    description:
-      'Gulp plugin that appends the package version to static asset URLs for cache busting.',
     stack: ['JavaScript'],
   },
 ];
 
 export const allProjects: readonly Project[] = [...featured, ...more];
 
+export const findFeatured = (id: string): Project | undefined =>
+  featured.find((p) => p.id === id);
+
 export interface Dependent {
   name: string;
   url: string;
-  /** npm package(s) of theirs that depend on ours. */
+  /** Their npm package that depends on ours. */
   package: string;
-  /** Which of our packages it depends on. */
+  /** Our package they depend on. */
   via: string;
-  /** Monthly npm downloads of their package (rounded, Dec 2026). */
-  downloads: string;
+  /** Approximate monthly npm downloads of their package (Dec 2026). */
+  downloads: number;
 }
 
 /**
- * Most popular projects whose latest published npm package declares one of ours
- * as a runtime dependency (verified with `npm view`, December 2026), ranked by
- * monthly downloads, then GitHub stars. Stale (no release since 2021 or
- * earlier) and dev-only dependents are left out.
+ * Most popular projects whose published npm packages list ours as a runtime
+ * dependency, ranked by monthly downloads (ties broken by GitHub stars).
+ * Verified with `npm view <pkg> dependencies` in December 2026.
  */
 export const usedBy: readonly Dependent[] = [
   {
@@ -194,58 +199,58 @@ export const usedBy: readonly Dependent[] = [
     url: 'https://github.com/gatsbyjs/gatsby',
     package: 'gatsby-core-utils',
     via: 'node-object-hash',
-    downloads: '2.1M',
+    downloads: 2_100_000,
   },
   {
     name: 'Plasmo',
     url: 'https://github.com/PlasmoHQ/plasmo',
     package: 'plasmo',
     via: 'node-object-hash',
-    downloads: '2M',
+    downloads: 2_000_000,
   },
   {
     name: 'hard-source-webpack-plugin',
     url: 'https://github.com/mzgoddard/hard-source-webpack-plugin',
     package: 'hard-source-webpack-plugin',
     via: 'node-object-hash',
-    downloads: '950k',
+    downloads: 950_000,
   },
   {
     name: 'Supabase',
     url: 'https://github.com/supabase/postgres-meta',
     package: '@supabase/postgres-meta',
     via: 'fastify-metrics',
-    downloads: '390k',
+    downloads: 390_000,
   },
   {
     name: 'Netlify',
     url: 'https://www.npmjs.com/package/@netlify/content-engine',
     package: '@netlify/content-engine',
     via: 'node-object-hash',
-    downloads: '210k',
+    downloads: 210_000,
   },
   {
     name: 'FlowFuse',
     url: 'https://github.com/FlowFuse/flowfuse',
     package: '@flowfuse/flowfuse',
     via: 'fastify-metrics',
-    downloads: '50k',
+    downloads: 50_000,
   },
   {
     name: 'Azure',
     url: 'https://github.com/Azure/avocado',
     package: '@azure/avocado',
     via: 'node-object-hash',
-    downloads: '48k',
+    downloads: 48_000,
   },
   {
     name: 'Lokalise',
     url: 'https://github.com/lokalise/fastify-extras',
     package: '@lokalise/fastify-extras',
     via: 'fastify-metrics',
-    downloads: '25k',
+    downloads: 25_000,
   },
 ];
 
 /** Floor of public GitHub repositories depending on our packages (GitHub dependency graph, Dec 2026: ~395k). */
-export const DEPENDENT_REPOS = '390,000+';
+export const DEPENDENT_REPOS = 390_000;

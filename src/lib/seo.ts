@@ -1,115 +1,200 @@
-import { allProjects } from '#lib/data/projects.js';
-import {
-  SITE_URL,
-  CONTACT_EMAIL,
-  company,
-  expertise,
-  faq,
-  services,
-} from '#lib/data/site.js';
+import { allProjects, type Project } from '#lib/data/projects.js';
+import { CONTACT_EMAIL, SITE_URL, clients, company } from '#lib/data/site.js';
+import { t } from '#lib/i18n/index.js';
+import { localeInfo, locales, type Locale } from '#lib/i18n/locales.js';
+import { absUrl } from '#lib/urls.js';
 
+/** Language-independent node IDs, shared by every localised page. */
 const orgId = `${SITE_URL}#organization`;
 const founderId = `${SITE_URL}#founder`;
 const siteId = `${SITE_URL}#website`;
 
-/** schema.org graph for the home page: organisation, founder, services, portfolio and FAQ. */
-export function homeJsonLd(): Record<string, unknown> {
-  const knowsAbout = expertise.flatMap((g) => g.items);
+const availableLanguage = locales.map((l) => ({
+  '@type': 'Language',
+  'name': localeInfo[l].english,
+  'alternateName': l,
+}));
+
+/** Path of a project page below the locale root. */
+export const projectRest = (p: Project): string => `work/${p.id}/`;
+
+function organization(locale: Locale): Record<string, unknown> {
+  const m = t(locale);
+  return {
+    '@type': 'Organization',
+    '@id': orgId,
+    'name': company.name,
+    'foundingDate': String(company.foundingYear),
+    'url': SITE_URL,
+    'logo': `${SITE_URL}icon-512.png`,
+    'image': `${SITE_URL}og-image.png`,
+    'description': m.company.description,
+    'slogan': m.company.tagline,
+    'areaServed': m.company.areaServed,
+    'founder': { '@id': founderId },
+    'knowsAbout': m.expertise.groups.flatMap((g) => g.items),
+    'knowsLanguage': availableLanguage,
+    'sameAs': [company.github],
+    ...(CONTACT_EMAIL
+      ? {
+          email: CONTACT_EMAIL,
+          contactPoint: {
+            '@type': 'ContactPoint',
+            'contactType': 'sales',
+            'email': CONTACT_EMAIL,
+            'availableLanguage': availableLanguage,
+          },
+        }
+      : {}),
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      'name': m.services.title,
+      'itemListElement': m.services.items.map((s) => ({
+        '@type': 'Offer',
+        'itemOffered': {
+          '@type': 'Service',
+          'name': s.title,
+          'description': s.summary,
+          'provider': { '@id': orgId },
+        },
+      })),
+    },
+  };
+}
+
+function founder(locale: Locale): Record<string, unknown> {
+  const m = t(locale);
+  return {
+    '@type': 'Person',
+    '@id': founderId,
+    'name': company.founder.name,
+    'jobTitle': m.company.founderJobTitle,
+    'worksFor': { '@id': orgId },
+    'knowsAbout': m.expertise.groups.flatMap((g) => g.items),
+    'sameAs': [company.founder.github, company.founder.npm],
+    // Companies the founder has delivered software for (the client carousel).
+    'affiliation': clients.map((c) => ({
+      '@type': 'Organization',
+      'name': c.name,
+      'url': c.url,
+    })),
+  };
+}
+
+const website = (): Record<string, unknown> => ({
+  '@type': 'WebSite',
+  '@id': siteId,
+  'url': SITE_URL,
+  'name': company.name,
+  'inLanguage': locales,
+  'publisher': { '@id': orgId },
+});
+
+const sourceCode = (locale: Locale, p: Project): Record<string, unknown> => ({
+  '@type': 'SoftwareSourceCode',
+  'name': p.name,
+  'description': t(locale).projects[p.id].description,
+  'codeRepository': p.repo,
+  ...(p.homepage ? { url: p.homepage } : {}),
+  ...(p.language ? { programmingLanguage: p.language } : {}),
+  'author': { '@id': founderId },
+});
+
+/** schema.org graph for a localised home page. */
+export function homeJsonLd(locale: Locale): Record<string, unknown> {
+  const m = t(locale);
+  const url = absUrl(locale);
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': orgId,
-        'name': company.name,
-        'foundingDate': String(company.foundingYear),
-        'url': SITE_URL,
-        'logo': `${SITE_URL}icon-512.png`,
-        'image': `${SITE_URL}og-image.png`,
-        'description': company.description,
-        'slogan': company.tagline,
-        'areaServed': company.areaServed,
-        'founder': { '@id': founderId },
-        'knowsAbout': knowsAbout,
-        'sameAs': [company.github],
-        ...(CONTACT_EMAIL
-          ? {
-              email: CONTACT_EMAIL,
-              contactPoint: {
-                '@type': 'ContactPoint',
-                'contactType': 'sales',
-                'email': CONTACT_EMAIL,
-              },
-            }
-          : {}),
-        'hasOfferCatalog': {
-          '@type': 'OfferCatalog',
-          'name': 'Software development services',
-          'itemListElement': services.map((s) => ({
-            '@type': 'Offer',
-            'itemOffered': {
-              '@type': 'Service',
-              'name': s.title,
-              'description': s.summary,
-              'provider': { '@id': orgId },
-            },
-          })),
-        },
-      },
-      {
-        '@type': 'Person',
-        '@id': founderId,
-        'name': company.founder.name,
-        'jobTitle': 'Founder, software engineer',
-        'worksFor': { '@id': orgId },
-        'knowsAbout': knowsAbout,
-        'sameAs': [company.founder.github, company.founder.npm],
-      },
-      {
-        '@type': 'WebSite',
-        '@id': siteId,
-        'url': SITE_URL,
-        'name': company.name,
-        'inLanguage': 'en',
-        'publisher': { '@id': orgId },
-      },
+      organization(locale),
+      founder(locale),
+      website(),
       {
         '@type': 'WebPage',
-        '@id': `${SITE_URL}#webpage`,
-        'url': SITE_URL,
-        'name': `${company.name} — software development studio`,
-        'description': company.shortDescription,
+        '@id': `${url}#webpage`,
+        'url': url,
+        'name': m.meta.title,
+        'description': m.meta.description,
         'isPartOf': { '@id': siteId },
         'about': { '@id': orgId },
-        'inLanguage': 'en',
+        'inLanguage': locale,
       },
       {
         '@type': 'ItemList',
-        '@id': `${SITE_URL}#open-source`,
-        'name': 'Open-source projects',
+        '@id': `${url}#open-source`,
+        'name': m.work.title,
         'itemListElement': allProjects.map((p, i) => ({
           '@type': 'ListItem',
           'position': i + 1,
-          'item': {
-            '@type': 'SoftwareSourceCode',
-            'name': p.name,
-            'description': p.description,
-            'codeRepository': p.repo,
-            ...(p.homepage ? { url: p.homepage } : {}),
-            ...(p.language ? { programmingLanguage: p.language } : {}),
-            'author': { '@id': founderId },
-          },
+          'item': sourceCode(locale, p),
         })),
       },
       {
         '@type': 'FAQPage',
-        '@id': `${SITE_URL}#faq`,
-        'mainEntity': faq.map((f) => ({
+        '@id': `${url}#faq`,
+        'inLanguage': locale,
+        'mainEntity': m.faq.items.map((f) => ({
           '@type': 'Question',
           'name': f.q,
           'acceptedAnswer': { '@type': 'Answer', 'text': f.a },
         })),
       },
+    ],
+  };
+}
+
+/** Breadcrumb trail for a project page: Home › Work › Project (absolute URLs). */
+export function projectBreadcrumbs(
+  locale: Locale,
+  p: Project,
+): { name: string; url: string }[] {
+  const m = t(locale);
+  return [
+    { name: m.ui.home, url: absUrl(locale) },
+    { name: m.ui.nav.work, url: `${absUrl(locale)}#work` },
+    { name: p.name, url: absUrl(locale, projectRest(p)) },
+  ];
+}
+
+/** schema.org graph for a localised project page. */
+export function projectJsonLd(
+  locale: Locale,
+  p: Project,
+): Record<string, unknown> {
+  const m = t(locale);
+  const url = absUrl(locale, projectRest(p));
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        'url': url,
+        'name': `${p.name} — ${m.project.titleSuffix}`,
+        'description': m.projects[p.id].description,
+        'isPartOf': { '@id': siteId },
+        'inLanguage': locale,
+        'breadcrumb': { '@id': `${url}#breadcrumb` },
+        'mainEntity': { '@id': `${url}#software` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        'itemListElement': projectBreadcrumbs(locale, p).map((b, i) => ({
+          '@type': 'ListItem',
+          'position': i + 1,
+          'name': b.name,
+          'item': b.url,
+        })),
+      },
+      {
+        ...sourceCode(locale, p),
+        '@id': `${url}#software`,
+        'publisher': { '@id': orgId },
+      },
+      website(),
+      { '@type': 'Organization', '@id': orgId, 'name': company.name },
     ],
   };
 }

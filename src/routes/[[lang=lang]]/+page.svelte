@@ -1,125 +1,63 @@
 <script lang="ts">
-  import { resolve } from '$app/paths';
-  import Logo from '#lib/components/Logo.svelte';
+  import ClientsCarousel from '#lib/components/ClientsCarousel.svelte';
+  import SeoHead from '#lib/components/SeoHead.svelte';
+  import SiteFooter from '#lib/components/SiteFooter.svelte';
+  import SiteHeader from '#lib/components/SiteHeader.svelte';
   import {
     DEPENDENT_REPOS,
     featured,
     more,
     usedBy,
   } from '#lib/data/projects.js';
-  import {
-    CONTACT_EMAIL,
-    SINCE,
-    SITE_URL,
-    YEARS,
-    approach,
-    companies,
-    company,
-    expertise,
-    faq,
-    services,
-  } from '#lib/data/site.js';
-  import { homeJsonLd, serializeJsonLd } from '#lib/seo.js';
+  import { CONTACT_EMAIL, SINCE, clients, company } from '#lib/data/site.js';
+  import { t } from '#lib/i18n/index.js';
+  import { formatCompact, formatNumber } from '#lib/i18n/locales.js';
+  import { homeJsonLd, projectRest } from '#lib/seo.js';
+  import { href } from '#lib/urls.js';
 
-  const title = `${company.name} — software development studio`;
-  const description = company.shortDescription;
-  const ogImage = `${SITE_URL}og-image.png`;
-  const jsonLd =
-    `<script type="application/ld+json">${serializeJsonLd(homeJsonLd())}</` +
-    'script>';
+  import type { PageProps } from './$types';
 
-  const nav = [
-    { href: '#services', label: 'Services' },
-    { href: '#expertise', label: 'Expertise' },
-    { href: '#work', label: 'Work' },
-    { href: '#about', label: 'About' },
-    { href: '#faq', label: 'FAQ' },
-  ];
+  let { data }: PageProps = $props();
 
-  const facts = [
-    { value: String(SINCE), label: 'Building software since' },
-    { value: 'Millions', label: 'npm downloads every month' },
-    { value: DEPENDENT_REPOS, label: 'GitHub repos depend on our code' },
+  const locale = $derived(data.locale);
+  const m = $derived(t(locale));
+
+  const facts = $derived([
+    { value: String(SINCE), label: m.hero.facts.since },
+    { value: m.hero.facts.downloadsValue, label: m.hero.facts.downloads },
+    {
+      value: `${formatNumber(locale, DEPENDENT_REPOS)}+`,
+      label: m.hero.facts.dependents,
+    },
     {
       value: `${featured.length + more.length}+`,
-      label: 'Open-source projects',
+      label: m.hero.facts.projects,
     },
-  ];
+  ]);
 
-  const year = new Date().getFullYear();
+  const n = (i: number): string => String(i).padStart(2, '0');
 </script>
 
-<svelte:head>
-  <title>{title}</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href={SITE_URL} />
-  <meta
-    name="robots"
-    content="index, follow, max-image-preview:large, max-snippet:-1"
-  />
-  <meta name="author" content={company.name} />
-  <link
-    rel="alternate"
-    type="text/plain"
-    title="LLM summary"
-    href={resolve('/llms.txt')}
-  />
+<SeoHead
+  {locale}
+  title={m.meta.title}
+  description={m.meta.description}
+  jsonLd={homeJsonLd(locale)}
+/>
 
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content={company.name} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={SITE_URL} />
-  <meta property="og:image" content={ogImage} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{company.name} — {company.tagline}" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={ogImage} />
-
-  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static, escaped JSON-LD built at prerender -->
-  {@html jsonLd}
-</svelte:head>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="container bar">
-    <a class="brand" href="#top" aria-label="{company.name} — back to top">
-      <Logo />
-      <span>{company.name}</span>
-    </a>
-    <nav aria-label="Primary">
-      <ul>
-        {#each nav as item (item.href)}
-          <li><a href={item.href}>{item.label}</a></li>
-        {/each}
-      </ul>
-    </nav>
-    <a class="button header-cta" href="#contact">Start a project</a>
-  </div>
-</header>
+<SiteHeader {locale} onHome />
 
 <main id="main">
   <!-- Hero -->
   <section id="top" class="hero container" aria-labelledby="hero-title">
-    <p class="eyebrow mono">Independent software engineering studio</p>
+    <p class="eyebrow mono">{m.hero.eyebrow}</p>
     <h1 id="hero-title">
-      Problem solvers who build software that <em>holds together</em>.
+      {m.hero.titleBefore}<em>{m.hero.titleEm}</em>{m.hero.titleAfter}
     </h1>
-    <p class="lead">
-      {company.name} designs, builds and rescues backend systems, web
-      applications and developer tooling — and runs them on infrastructure tuned
-      for cost and performance. More than {YEARS} years of hands-on engineering,
-      open-source libraries used by millions, and a habit of finding the
-      simplest thing that actually works.
-    </p>
+    <p class="lead">{m.hero.lead}</p>
     <div class="actions">
-      <a class="button" href="#contact">Discuss your project</a>
-      <a class="button ghost" href="#work">See the work</a>
+      <a class="button" href="#contact">{m.hero.ctaPrimary}</a>
+      <a class="button ghost" href="#work">{m.hero.ctaSecondary}</a>
     </div>
 
     <dl class="facts">
@@ -132,14 +70,18 @@
     </dl>
 
     <div class="used-by">
-      <p class="used-by-label mono">Our open source runs inside</p>
+      <p class="used-by-label mono">{m.hero.usedByLabel}</p>
       <ul>
         {#each usedBy as d (d.name)}
           <li>
             <a
               href={d.url}
               rel="noopener"
-              title="{d.package} depends on {d.via} ({d.downloads} downloads a month)"
+              title={m.hero.usedByTitle(
+                d.package,
+                d.via,
+                formatCompact(locale, d.downloads),
+              )}
             >
               {d.name}
             </a>
@@ -149,6 +91,10 @@
     </div>
   </section>
 
+  {#if clients.length > 0}
+    <ClientsCarousel label={m.clients.label} />
+  {/if}
+
   <!-- Services -->
   <section
     id="services"
@@ -156,15 +102,12 @@
     aria-labelledby="services-title"
   >
     <div class="section-head">
-      <p class="index mono">01 — Services</p>
-      <h2 id="services-title">What we can build for you</h2>
-      <p class="section-lead">
-        From a single critical service to a complete product — or a hard problem
-        nobody on the team has time for.
-      </p>
+      <p class="index mono">{n(1)} — {m.services.index}</p>
+      <h2 id="services-title">{m.services.title}</h2>
+      <p class="section-lead">{m.services.lead}</p>
     </div>
     <ul class="services">
-      {#each services as s (s.id)}
+      {#each m.services.items as s (s.id)}
         <li class="service">
           <h3>{s.title}</h3>
           <p>{s.summary}</p>
@@ -185,17 +128,14 @@
     aria-labelledby="approach-title"
   >
     <div class="section-head">
-      <p class="index mono">02 — Approach</p>
-      <h2 id="approach-title">Problem first, technology second</h2>
-      <p class="section-lead">
-        Every engagement starts by understanding what has to change for your
-        business — then choosing the tools, not the other way round.
-      </p>
+      <p class="index mono">{n(2)} — {m.approach.index}</p>
+      <h2 id="approach-title">{m.approach.title}</h2>
+      <p class="section-lead">{m.approach.lead}</p>
     </div>
     <ol class="steps">
-      {#each approach as step, i (step.title)}
+      {#each m.approach.steps as step, i (step.title)}
         <li>
-          <span class="step-n mono">{String(i + 1).padStart(2, '0')}</span>
+          <span class="step-n mono">{n(i + 1)}</span>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
         </li>
@@ -210,15 +150,12 @@
     aria-labelledby="expertise-title"
   >
     <div class="section-head">
-      <p class="index mono">03 — Expertise</p>
-      <h2 id="expertise-title">A broad toolbox, used with judgement</h2>
-      <p class="section-lead">
-        Deep in the TypeScript and Node.js ecosystem, fluent in Rust, and
-        comfortable all the way down to packaging, CI and production monitoring.
-      </p>
+      <p class="index mono">{n(3)} — {m.expertise.index}</p>
+      <h2 id="expertise-title">{m.expertise.title}</h2>
+      <p class="section-lead">{m.expertise.lead}</p>
     </div>
     <dl class="skills">
-      {#each expertise as group (group.title)}
+      {#each m.expertise.groups as group (group.title)}
         <div>
           <dt>{group.title}</dt>
           <dd>
@@ -236,35 +173,32 @@
   <!-- Work -->
   <section id="work" class="section container" aria-labelledby="work-title">
     <div class="section-head">
-      <p class="index mono">04 — Selected work</p>
-      <h2 id="work-title">Open source, in production</h2>
-      <p class="section-lead">
-        Public work is the best reference: libraries other companies depend on
-        every day, products, and tools built to scratch real itches. Client work
-        is shared on request.
-      </p>
+      <p class="index mono">{n(4)} — {m.work.index}</p>
+      <h2 id="work-title">{m.work.title}</h2>
+      <p class="section-lead">{m.work.lead}</p>
     </div>
 
     <ul class="cards">
-      {#each featured as p (p.name)}
+      {#each featured as p (p.id)}
         <li class="card">
           <div class="card-top">
-            <h3><a href={p.repo} rel="noopener">{p.name}</a></h3>
-            {#if p.highlight}
-              <p class="highlight mono">{p.highlight}</p>
+            <h3><a href={href(locale, projectRest(p))}>{p.name}</a></h3>
+            {#if m.projects[p.id].highlight}
+              <p class="highlight mono">{m.projects[p.id].highlight}</p>
             {/if}
-            <p>{p.description}</p>
+            <p>{m.projects[p.id].description}</p>
           </div>
           <div class="card-bottom">
-            <ul class="tags small" aria-label="Stack">
-              {#each p.stack as t (t)}
-                <li>{t}</li>
+            <ul class="tags small" aria-label={m.ui.stack}>
+              {#each p.stack as tag (tag)}
+                <li>{tag}</li>
               {/each}
             </ul>
             <p class="links mono">
-              <a href={p.repo} rel="noopener">Source</a>
+              <a href={href(locale, projectRest(p))}>{m.work.details}</a>
+              <a href={p.repo} rel="noopener">{m.ui.source}</a>
               {#if p.homepage}
-                <a href={p.homepage} rel="noopener">Website</a>
+                <a href={p.homepage} rel="noopener">{m.ui.website}</a>
               {/if}
               {#if p.npm}
                 <a href="https://www.npmjs.com/package/{p.npm}" rel="noopener">
@@ -277,94 +211,49 @@
       {/each}
     </ul>
 
-    <h3 class="more-title">More open source</h3>
+    <h3 class="more-title">{m.work.more}</h3>
     <ul class="more">
-      {#each more as p (p.name)}
+      {#each more as p (p.id)}
         <li>
           <a href={p.repo} rel="noopener" class="more-name">{p.name}</a>
-          <span class="more-desc">{p.description}</span>
+          <span class="more-desc">{m.projects[p.id].description}</span>
           <span class="more-stack mono">{p.stack.join(' · ')}</span>
         </li>
       {/each}
     </ul>
     <p class="all-link">
-      <a href={company.founder.github} rel="noopener">
-        All repositories on GitHub →
-      </a>
+      <a href={company.founder.github} rel="noopener">{m.work.allRepos}</a>
     </p>
   </section>
 
   <!-- About -->
   <section id="about" class="section container" aria-labelledby="about-title">
     <div class="section-head">
-      <p class="index mono">05 — About</p>
-      <h2 id="about-title">Senior engineering, without the overhead</h2>
+      <p class="index mono">{n(5)} — {m.about.index}</p>
+      <h2 id="about-title">{m.about.title}</h2>
     </div>
     <div class="about">
       <div class="about-text">
-        <p>
-          {company.name} is led by Alex, a software engineer who has been
-          building production software since {SINCE}. That experience spans
-          several product companies of different sizes and every layer of the
-          stack — backend, frontend, data and infrastructure.
-        </p>
-        <p>
-          The common thread is solving problems: tracking down the memory leak
-          nobody can reproduce, making a slow API fast, turning a fragile
-          release process into a boring one, or shipping a new product from an
-          empty repository.
-        </p>
-        <p>
-          Working with {company.name} means talking directly to the engineer who
-          does the work. No account managers, no hand-offs, and a clear written
-          record of every decision.
-        </p>
+        {#each m.about.paragraphs as para (para)}
+          <p>{para}</p>
+        {/each}
       </div>
       <ul class="principles">
-        <li>
-          <strong>Pragmatic.</strong> The right amount of engineering for the
-          problem.
-        </li>
-        <li>
-          <strong>Transparent.</strong> Small increments, visible progress,
-          honest estimates.
-        </li>
-        <li>
-          <strong>Secure by default.</strong> Pinned dependencies, least
-          privilege, signed releases.
-        </li>
-        <li>
-          <strong>Built to hand over.</strong> Docs, tests and pipelines your
-          team can own.
-        </li>
+        {#each m.about.principles as pr (pr.title)}
+          <li><strong>{pr.title}</strong> {pr.text}</li>
+        {/each}
       </ul>
     </div>
-    {#if companies.length > 0}
-      <div class="companies">
-        <p class="index mono">Worked with</p>
-        <ul>
-          {#each companies as c (c.name)}
-            <li>
-              {#if c.url}
-                <a href={c.url} rel="noopener">{c.name}</a>
-              {:else}
-                {c.name}
-              {/if}
-            </li>
-          {/each}
-        </ul>
-      </div>
-    {/if}
   </section>
 
   <!-- FAQ -->
   <section id="faq" class="section container" aria-labelledby="faq-title">
     <div class="section-head">
-      <p class="index mono">06 — FAQ</p>
-      <h2 id="faq-title">Frequently asked questions</h2>
+      <p class="index mono">{n(6)} — {m.faq.index}</p>
+      <h2 id="faq-title">{m.faq.title}</h2>
     </div>
     <div class="faq">
-      {#each faq as item (item.q)}
+      {#each m.faq.items as item (item.q)}
         <details>
           <summary><h3>{item.q}</h3></summary>
           <p>{item.a}</p>
@@ -379,12 +268,9 @@
     class="contact container"
     aria-labelledby="contact-title"
   >
-    <p class="index mono">07 — Contact</p>
-    <h2 id="contact-title">Have a problem worth solving?</h2>
-    <p class="section-lead">
-      Tell us what you are building or what is getting in the way. You will get
-      a reply from an engineer, not a sales pipeline.
-    </p>
+    <p class="index mono">{n(7)} — {m.contact.index}</p>
+    <h2 id="contact-title">{m.contact.title}</h2>
+    <p class="section-lead">{m.contact.lead}</p>
     <div class="actions">
       {#if CONTACT_EMAIL}
         <a class="button" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
@@ -394,89 +280,18 @@
         href={company.founder.github}
         rel="noopener"
       >
-        Reach out on GitHub
+        {m.contact.github}
       </a>
       <a class="button ghost" href={company.github} rel="noopener">
-        ZipTie Soft on GitHub
+        {m.contact.org}
       </a>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container foot">
-    <p class="brand small"><Logo size={20} /> <span>{company.name}</span></p>
-    <p class="mono">
-      ©
-      {company.foundingYear === year ? year : `${company.foundingYear}–${year}`}
-      {company.name}. {company.workMode}.
-    </p>
-  </div>
-</footer>
+<SiteFooter {locale} />
 
 <style>
-  /* Header */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: saturate(1.4) blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .bar {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    height: 4rem;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    color: var(--ink);
-  }
-
-  nav {
-    margin-left: auto;
-  }
-
-  nav ul {
-    display: flex;
-    gap: 1.75rem;
-    list-style: none;
-    padding: 0;
-    font-size: 0.9375rem;
-  }
-
-  nav a {
-    color: var(--ink-2);
-    text-decoration: none;
-  }
-
-  nav a:hover {
-    color: var(--ink);
-  }
-
-  .header-cta {
-    padding: 0.5rem 1rem;
-  }
-
-  @media (max-width: 52rem) {
-    nav {
-      display: none;
-    }
-
-    .header-cta {
-      margin-left: auto;
-    }
-  }
-
   /* Hero */
   .hero {
     padding-block: clamp(4rem, 12vw, 8rem) clamp(3rem, 8vw, 5rem);
@@ -879,19 +694,6 @@
     }
   }
 
-  .companies {
-    margin-top: 3rem;
-  }
-
-  .companies ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2.5rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-
   /* FAQ */
   .faq {
     max-width: 48rem;
@@ -957,25 +759,5 @@
 
   .contact .section-lead {
     max-width: 36rem;
-  }
-
-  /* Footer */
-  .site-footer {
-    border-top: 1px solid var(--line);
-    padding-block: 2rem;
-    color: var(--muted);
-  }
-
-  .foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .brand.small {
-    font-size: 0.9375rem;
-    color: var(--ink-2);
   }
 </style>

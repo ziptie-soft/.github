@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { resolve } from '$app/paths';
+  import { href } from '#lib/urls.js';
   import Logo from '#lib/components/Logo.svelte';
   import { company } from '#lib/data/site.js';
 </script>
@@ -11,14 +11,14 @@
 </svelte:head>
 
 <main class="container error">
-  <a class="brand" href={resolve('/')}><Logo /> <span>{company.name}</span></a>
+  <a class="brand" href={href('en')}><Logo /> <span>{company.name}</span></a>
   <p class="mono code">{page.status}</p>
   <h1>
     {page.status === 404
       ? 'This page does not exist.'
       : 'Something went wrong.'}
   </h1>
-  <p><a class="button" href={resolve('/')}>Back to the home page</a></p>
+  <p><a class="button" href={href('en')}>Back to the home page</a></p>
 </main>
 
 <style>

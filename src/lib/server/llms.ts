@@ -10,19 +10,46 @@ import {
   SINCE,
   SITE_URL,
   YEARS,
-  approach,
+  clients,
   company,
-  expertise,
-  faq,
-  services,
 } from '#lib/data/site.js';
+import { t } from '#lib/i18n/index.js';
+import {
+  formatCompact,
+  localeInfo,
+  locales,
+  type Locale,
+} from '#lib/i18n/locales.js';
+import { projectRest } from '#lib/seo.js';
+import { absUrl } from '#lib/urls.js';
+
+/** LLM-facing files are written in English, the site's primary language. */
+const locale: Locale = 'en';
+const m = t(locale);
 
 const projectLine = (p: Project): string => {
   const links = [`[source](${p.repo})`];
+  if (featured.includes(p))
+    links.unshift(`[page](${absUrl(locale, projectRest(p))})`);
   if (p.homepage) links.push(`[website](${p.homepage})`);
   if (p.npm) links.push(`[npm](https://www.npmjs.com/package/${p.npm})`);
-  return `- **${p.name}** (${p.stack.join(', ')}): ${p.description} ${links.join(' · ')}`;
+  return `- **${p.name}** (${p.stack.join(', ')}): ${m.projects[p.id].description} ${links.join(' · ')}`;
 };
+
+const usedByLines = (): string[] => [
+  `${DEPENDENT_REPOS.toLocaleString('en')}+ public GitHub repositories depend on ${company.name} open source (GitHub dependency graph). Most popular dependents, by monthly npm downloads:`,
+  '',
+  ...usedBy.map(
+    (d) =>
+      `- [${d.name}](${d.url}): ${d.package} depends on ${d.via} (~${formatCompact(locale, d.downloads)} npm downloads a month)`,
+  ),
+];
+
+const clientsLine = (): string =>
+  `Companies the founder has delivered software for: ${clients.map((c) => c.name).join(', ')}.`;
+
+const languageLines = (): string[] =>
+  locales.map((l) => `- [${localeInfo[l].name}](${absUrl(l)})`);
 
 const contactLines = (): string[] => [
   ...(CONTACT_EMAIL ? [`- E-mail: ${CONTACT_EMAIL}`] : []),
@@ -35,29 +62,33 @@ export function llmsTxt(): string {
   return [
     `# ${company.name}`,
     '',
-    `> ${company.shortDescription}`,
+    `> ${m.meta.description}`,
     '',
-    `${company.name} is led by ${company.founder.name}, a software engineer working professionally since ${SINCE} (${YEARS}+ years) across several product companies. ${company.workMode}; works with clients worldwide. Focus: solving hard technical problems pragmatically.`,
+    `${company.name} is led by ${company.founder.name}, a software engineer working professionally since ${SINCE} (${YEARS}+ years) across several product companies. ${m.company.workMode}; works with clients worldwide. Focus: solving hard technical problems pragmatically, from code to cost-efficient production infrastructure. ${clientsLine()}`,
     '',
     '## Pages',
     '',
     `- [Home: services, expertise, portfolio, FAQ](${SITE_URL})`,
     `- [Full text for LLMs](${SITE_URL}llms-full.txt)`,
+    `- [Sitemap](${SITE_URL}sitemap.xml)`,
+    ...featured.map(
+      (p) =>
+        `- [${p.name}](${absUrl(locale, projectRest(p))}): ${m.projects[p.id].description}`,
+    ),
+    '',
+    '## Languages',
+    '',
+    ...languageLines(),
     '',
     '## Services',
     '',
-    ...services.map(
+    ...m.services.items.map(
       (s) => `- [${s.title}](${SITE_URL}#services): ${s.summary}`,
     ),
     '',
     '## Used by',
     '',
-    `${DEPENDENT_REPOS} public GitHub repositories depend on ZipTie Soft open source (GitHub dependency graph). Most popular dependents, by monthly npm downloads:`,
-    '',
-    ...usedBy.map(
-      (d) =>
-        `- [${d.name}](${d.url}): ${d.package} depends on ${d.via} (~${d.downloads} npm downloads a month)`,
-    ),
+    ...usedByLines(),
     '',
     '## Selected open source',
     '',
@@ -70,22 +101,23 @@ export function llmsTxt(): string {
   ].join('\n');
 }
 
-/** Everything on the page as Markdown, for answer engines and LLM context. */
+/** Everything on the site as Markdown, for answer engines and LLM context. */
 export function llmsFullTxt(): string {
   return [
-    `# ${company.name} — ${company.tagline}`,
+    `# ${company.name} — ${m.company.tagline}`,
     '',
-    `> ${company.description}`,
+    `> ${m.company.description}`,
     '',
     `Canonical URL: ${SITE_URL}`,
     '',
     '## About',
     '',
-    `${company.name} is an independent software engineering studio led by ${company.founder.name}, who has built production software since ${SINCE}. That experience spans several product companies of different sizes and every layer of the stack: backend, frontend, data and infrastructure. Clients work directly with the engineer who does the work. ${company.workMode}.`,
+    ...m.about.paragraphs.flatMap((p) => [p, '']),
+    clientsLine(),
     '',
     '## Services',
     '',
-    ...services.flatMap((s) => [
+    ...m.services.items.flatMap((s) => [
       `### ${s.title}`,
       '',
       s.summary,
@@ -95,20 +127,15 @@ export function llmsFullTxt(): string {
     ]),
     '## Approach',
     '',
-    ...approach.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`),
+    ...m.approach.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}`),
     '',
     '## Expertise',
     '',
-    ...expertise.map((g) => `- **${g.title}:** ${g.items.join(', ')}`),
+    ...m.expertise.groups.map((g) => `- **${g.title}:** ${g.items.join(', ')}`),
     '',
     '## Used by',
     '',
-    `${DEPENDENT_REPOS} public GitHub repositories depend on ZipTie Soft open source (GitHub dependency graph). Most popular dependents, by monthly npm downloads:`,
-    '',
-    ...usedBy.map(
-      (d) =>
-        `- [${d.name}](${d.url}): ${d.package} depends on ${d.via} (~${d.downloads} npm downloads a month)`,
-    ),
+    ...usedByLines(),
     '',
     '## Open-source portfolio',
     '',
@@ -117,7 +144,11 @@ export function llmsFullTxt(): string {
     '',
     '## FAQ',
     '',
-    ...faq.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+    ...m.faq.items.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+    '## Languages',
+    '',
+    ...languageLines(),
+    '',
     '## Contact',
     '',
     ...contactLines(),

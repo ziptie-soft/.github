@@ -65,6 +65,8 @@ export default defineConfig({
           '/sitemap.xml',
           '/llms.txt',
           '/llms-full.txt',
+          '/.well-known/llms.txt',
+          '/.well-known/security.txt',
         ],
         handleHttpError: 'fail',
       },
