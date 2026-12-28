@@ -43,6 +43,17 @@ export interface Service {
 
 export const services: readonly Service[] = [
   {
+    id: 'ai',
+    title: 'AI-era engineering guidance',
+    summary:
+      'AI can offer you thousands of ways to solve a problem — and will happily try every one of them. We help you choose the right path, then implement it properly.',
+    points: [
+      'Evaluate AI-generated options against real constraints',
+      'Turn AI prototypes into secure, maintainable production code',
+      'Set up AI coding agents, guardrails and review workflows',
+    ],
+  },
+  {
     id: 'backend',
     title: 'Backend & APIs',
     summary:
@@ -203,6 +214,10 @@ export const faq: readonly Faq[] = [
   {
     q: 'Which technologies do you work with?',
     a: 'Mainly TypeScript and Node.js (Fastify) for backends, Svelte and SvelteKit for the web, Rust and Swift for tooling and native apps, and GitHub Actions, Docker and Prometheus for delivery and operations.',
+  },
+  {
+    q: 'Why hire engineers when AI can write the code?',
+    a: 'AI can generate thousands of possible solutions and will try all of them, but it cannot tell which one fits your business, budget, security requirements and existing systems. ZipTie Soft uses AI tools daily and brings the judgement on top: we narrow the options down to the right path, then implement, test and ship it so it keeps working.',
   },
   {
     q: 'Can you work with an existing codebase?',

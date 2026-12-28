@@ -152,14 +152,6 @@
           </ul>
         </li>
       {/each}
-      <li class="service service-cta">
-        <h3>Something else?</h3>
-        <p>
-          Hard problems rarely fit a category. If it involves software, it is
-          worth a conversation.
-        </p>
-        <a class="button ghost" href="#contact">Describe the problem</a>
-      </li>
     </ul>
   </section>
 
@@ -591,22 +583,6 @@
 
   .service p {
     color: var(--ink-2);
-  }
-
-  .service-cta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-    background: var(--surface);
-  }
-
-  .service-cta h3 {
-    margin-bottom: 0;
-  }
-
-  .service-cta .button {
-    margin-top: auto;
   }
 
   .points {

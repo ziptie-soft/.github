@@ -5,7 +5,8 @@
   --ink-2: #3d3d3a;
   --muted: #6e6d68;
   --line: #e4e2dc;
-  --accent: #d9480f;
+  /* Zip-tie butterfly blue (Ukrainian flag blue, DSTU 4512:2006) */
+  --accent: #0057b7;
   --accent-ink: #ffffff;
 
   --font-sans:
@@ -29,7 +30,7 @@
     --ink-2: #c5c4bf;
     --muted: #8f8e88;
     --line: #2b2b29;
-    --accent: #ff7a45;
+    --accent: #6ea8ff;
     --accent-ink: #111110;
   }
 }
