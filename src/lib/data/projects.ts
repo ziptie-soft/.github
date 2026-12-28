@@ -78,13 +78,14 @@ export const featured: readonly Project[] = [
     stack: ['Rust', 'KDE Plasma', 'Wayland'],
   },
   {
-    name: 'fastify-oas',
-    language: 'JavaScript',
-    repo: gh('SkeLLLa/fastify-oas'),
-    npm: 'fastify-oas',
+    name: 'pinot-noir',
+    language: 'TypeScript',
+    repo: gh('SkeLLLa/pinot-noir'),
+    npm: 'pinot-noir',
     description:
-      'OpenAPI documentation generator for Fastify, serving the spec and an interactive UI straight from route schemas.',
-    stack: ['JavaScript', 'Fastify', 'OpenAPI'],
+      'Fast Apache Pinot client for Node.js on undici: a safe-escaping sql template tag, multi-stage engine support and connection pooling for real-time analytics.',
+    stack: ['TypeScript', 'Node.js', 'Apache Pinot'],
+    highlight: 'Real-time analytics client',
   },
   {
     name: 'cainary',
@@ -113,14 +114,6 @@ export const more: readonly Project[] = [
     repo: gh('SkeLLLa/fast-rbac'),
     npm: 'fast-rbac',
     description: 'Fast role-based access control for Node.js and browsers.',
-    stack: ['TypeScript'],
-  },
-  {
-    name: 'pinot-noir',
-    language: 'TypeScript',
-    repo: gh('SkeLLLa/pinot-noir'),
-    npm: 'pinot-noir',
-    description: 'Apache Pinot client library for Node.js.',
     stack: ['TypeScript'],
   },
   {
@@ -166,14 +159,6 @@ export const more: readonly Project[] = [
     stack: ['TypeScript', 'Fastify'],
   },
   {
-    name: 'kafka-uroboros',
-    language: 'TypeScript',
-    repo: gh('SkeLLLa/kafka-uroboros'),
-    npm: 'kafka-uroboros',
-    description: 'Non-blocking retries for Kafka.js consumers.',
-    stack: ['TypeScript', 'Kafka'],
-  },
-  {
     name: 'gulp-version-append',
     language: 'JavaScript',
     repo: gh('SkeLLLa/gulp-version-append'),
@@ -181,15 +166,6 @@ export const more: readonly Project[] = [
     description:
       'Gulp plugin that appends the package version to static asset URLs for cache busting.',
     stack: ['JavaScript'],
-  },
-  {
-    name: 'docker-opencv-dlib',
-    language: 'Shell',
-    repo: gh('SkeLLLa/docker-opencv-dlib'),
-    homepage: 'https://hub.docker.com/r/m03geek/opencv-dlib/',
-    description:
-      'Family of Docker images bundling OpenCV, dlib, FFmpeg and Node.js for computer-vision workloads.',
-    stack: ['Docker', 'Computer vision'],
   },
 ];
 
