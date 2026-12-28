@@ -16,16 +16,21 @@
       style: `--h:${h.toFixed(3)}rem;--w:${(h * c.ratio).toFixed(3)}rem;--src:url('${asset(`clients/${c.slug}.svg`)}')`,
     };
   });
+
+  /**
+   * The track holds four copies of the list and scrolls by half its width, so
+   * the loop is seamless and each visible half (two copies) is always wider
+   * than the viewport. Only the first copy is exposed to assistive tech.
+   */
+  const copies = [0, 1, 2, 3];
 </script>
 
-<section class="clients" aria-labelledby="clients-title">
-  <div class="container">
-    <h2 id="clients-title" class="label mono">{label}</h2>
-  </div>
+<section class="clients container" aria-labelledby="clients-title">
+  <h2 id="clients-title" class="label mono">{label}</h2>
   <div class="viewport">
     <div class="track">
-      {#each [0, 1] as copy (copy)}
-        <ul class="row" aria-hidden={copy === 1 ? 'true' : undefined}>
+      {#each copies as copy (copy)}
+        <ul class="row" aria-hidden={copy === 0 ? undefined : 'true'}>
           {#each sized as c (c.slug)}
             <li>
               <span
@@ -45,7 +50,11 @@
 <style>
   .clients {
     padding-block: clamp(2.5rem, 6vw, 4rem);
-    border-block: 1px solid var(--line);
+    /* Hairline across the content column, like the other section dividers. */
+    background-image: linear-gradient(var(--line), var(--line));
+    background-size: calc(100% - 2 * var(--gutter)) 1px;
+    background-position: center top;
+    background-repeat: no-repeat;
   }
 
   .label {
@@ -62,27 +71,30 @@
     mask-image: linear-gradient(
       90deg,
       transparent,
-      #000 12%,
-      #000 88%,
+      #000 8%,
+      #000 92%,
       transparent
     );
   }
 
   .track {
+    --gap: clamp(3rem, 7vw, 5.5rem);
+
     display: flex;
     width: max-content;
-    animation: marquee 40s linear infinite;
+    animation: marquee 50s linear infinite;
   }
 
-  .viewport:hover .track {
+  .viewport:hover .track,
+  .viewport:focus-within .track {
     animation-play-state: paused;
   }
 
   .row {
     display: flex;
     align-items: center;
-    gap: clamp(3rem, 7vw, 5.5rem);
-    padding-right: clamp(3rem, 7vw, 5.5rem);
+    gap: var(--gap);
+    padding-right: var(--gap);
     list-style: none;
     margin: 0;
   }
@@ -107,25 +119,10 @@
     }
   }
 
+  /* Reduced motion: keep the strip moving, but at a calm, slow pace. */
   @media (prefers-reduced-motion: reduce) {
-    .viewport {
-      mask-image: none;
-    }
-
     .track {
-      animation: none;
-      width: auto;
-    }
-
-    .row {
-      flex-wrap: wrap;
-      justify-content: center;
-      padding-inline: var(--gutter);
-      row-gap: 2rem;
-    }
-
-    .row[aria-hidden='true'] {
-      display: none;
+      animation-duration: 150s;
     }
   }
 </style>
