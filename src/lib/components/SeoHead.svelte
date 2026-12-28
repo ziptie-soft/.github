@@ -64,6 +64,11 @@
   <meta name="author" content={company.name} />
   <link rel="license" href={contentLicense.url} />
   <link
+    rel="alternate"
+    type="text/markdown"
+    href="{absUrl(locale, rest)}index.md"
+  />
+  <link
     rel="api-catalog"
     type="application/linkset+json"
     href={resolve('/.well-known/api-catalog')}

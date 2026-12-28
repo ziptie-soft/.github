@@ -39,7 +39,7 @@ description = "Regenerate static/og-image.png from static/og-image.svg"
 run = "pnpm og"
 
 [tasks."cf:headers"]
-description = "Apply Cloudflare response header rules (Link headers, API catalog media type); needs CLOUDFLARE_API_TOKEN"
+description = "Apply Cloudflare transform rules (markdown negotiation, Link headers, media types); needs CLOUDFLARE_API_TOKEN"
 run = "node scripts/cloudflare-headers.ts"
 
 [tasks.check]
