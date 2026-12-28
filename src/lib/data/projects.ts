@@ -27,7 +27,8 @@ export const featured: readonly Project[] = [
     description:
       'Stable object hashing for Node.js: sorts keys, arrays and nested structures so equal objects always produce the same hash.',
     stack: ['TypeScript', 'Node.js'],
-    highlight: 'Used by Gatsby and Plasmo · millions of downloads a month',
+    highlight:
+      'Used by Gatsby, Plasmo and Netlify · millions of downloads a month',
   },
   {
     name: 'fastify-metrics',
@@ -37,7 +38,8 @@ export const featured: readonly Project[] = [
     description:
       'Prometheus metrics exporter for Fastify: request durations, route-level histograms and process metrics with one plugin.',
     stack: ['TypeScript', 'Fastify', 'Prometheus'],
-    highlight: 'Used by Supabase and FlowFuse · 1M+ downloads a month',
+    highlight:
+      'Used by Supabase, FlowFuse and Lokalise · 1M+ downloads a month',
   },
   {
     name: 'kloPIT',
@@ -196,46 +198,76 @@ export const allProjects: readonly Project[] = [...featured, ...more];
 export interface Dependent {
   name: string;
   url: string;
+  /** npm package(s) of theirs that depend on ours. */
+  package: string;
   /** Which of our packages it depends on. */
   via: string;
+  /** Monthly npm downloads of their package (rounded, Dec 2026). */
+  downloads: string;
 }
 
 /**
- * Well-known projects that declare one of our packages as a dependency in a
- * published package.json (verified on npm / GitHub, December 2026). GitHub's
- * dependency graph lists more (webpack, pnpm, Moleculer…) but only through
- * lockfiles, so those are deliberately left out.
+ * Most popular projects whose latest published npm package declares one of ours
+ * as a runtime dependency (verified with `npm view`, December 2026), ranked by
+ * monthly downloads, then GitHub stars. Stale (no release since 2021 or
+ * earlier) and dev-only dependents are left out.
  */
 export const usedBy: readonly Dependent[] = [
   {
     name: 'Gatsby',
     url: 'https://github.com/gatsbyjs/gatsby',
+    package: 'gatsby-core-utils',
     via: 'node-object-hash',
+    downloads: '2.1M',
   },
   {
     name: 'Plasmo',
     url: 'https://github.com/PlasmoHQ/plasmo',
+    package: 'plasmo',
     via: 'node-object-hash',
-  },
-  {
-    name: 'Supabase',
-    url: 'https://github.com/supabase/postgres-meta',
-    via: 'fastify-metrics',
-  },
-  {
-    name: 'FlowFuse',
-    url: 'https://github.com/FlowFuse/flowfuse',
-    via: 'fastify-metrics',
-  },
-  {
-    name: 'Actionsflow',
-    url: 'https://github.com/actionsflow/actionsflow',
-    via: 'node-object-hash',
+    downloads: '2M',
   },
   {
     name: 'hard-source-webpack-plugin',
     url: 'https://github.com/mzgoddard/hard-source-webpack-plugin',
+    package: 'hard-source-webpack-plugin',
     via: 'node-object-hash',
+    downloads: '950k',
+  },
+  {
+    name: 'Supabase',
+    url: 'https://github.com/supabase/postgres-meta',
+    package: '@supabase/postgres-meta',
+    via: 'fastify-metrics',
+    downloads: '390k',
+  },
+  {
+    name: 'Netlify',
+    url: 'https://www.npmjs.com/package/@netlify/content-engine',
+    package: '@netlify/content-engine',
+    via: 'node-object-hash',
+    downloads: '210k',
+  },
+  {
+    name: 'FlowFuse',
+    url: 'https://github.com/FlowFuse/flowfuse',
+    package: '@flowfuse/flowfuse',
+    via: 'fastify-metrics',
+    downloads: '50k',
+  },
+  {
+    name: 'Azure',
+    url: 'https://github.com/Azure/avocado',
+    package: '@azure/avocado',
+    via: 'node-object-hash',
+    downloads: '48k',
+  },
+  {
+    name: 'Lokalise',
+    url: 'https://github.com/lokalise/fastify-extras',
+    package: '@lokalise/fastify-extras',
+    via: 'fastify-metrics',
+    downloads: '25k',
   },
 ];
 

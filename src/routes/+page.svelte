@@ -135,7 +135,11 @@
       <ul>
         {#each usedBy as d (d.name)}
           <li>
-            <a href={d.url} rel="noopener" title="Depends on {d.via}">
+            <a
+              href={d.url}
+              rel="noopener"
+              title="{d.package} depends on {d.via} ({d.downloads} downloads a month)"
+            >
               {d.name}
             </a>
           </li>

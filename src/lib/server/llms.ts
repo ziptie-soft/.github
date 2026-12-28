@@ -52,9 +52,12 @@ export function llmsTxt(): string {
     '',
     '## Used by',
     '',
-    `${DEPENDENT_REPOS} public GitHub repositories depend on ZipTie Soft open source (GitHub dependency graph). Notable dependents:`,
+    `${DEPENDENT_REPOS} public GitHub repositories depend on ZipTie Soft open source (GitHub dependency graph). Most popular dependents, by monthly npm downloads:`,
     '',
-    ...usedBy.map((d) => `- [${d.name}](${d.url}) (via ${d.via})`),
+    ...usedBy.map(
+      (d) =>
+        `- [${d.name}](${d.url}): ${d.package} depends on ${d.via} (~${d.downloads} npm downloads a month)`,
+    ),
     '',
     '## Selected open source',
     '',
@@ -100,9 +103,12 @@ export function llmsFullTxt(): string {
     '',
     '## Used by',
     '',
-    `${DEPENDENT_REPOS} public GitHub repositories depend on ZipTie Soft open source (GitHub dependency graph). Notable dependents:`,
+    `${DEPENDENT_REPOS} public GitHub repositories depend on ZipTie Soft open source (GitHub dependency graph). Most popular dependents, by monthly npm downloads:`,
     '',
-    ...usedBy.map((d) => `- [${d.name}](${d.url}) (via ${d.via})`),
+    ...usedBy.map(
+      (d) =>
+        `- [${d.name}](${d.url}): ${d.package} depends on ${d.via} (~${d.downloads} npm downloads a month)`,
+    ),
     '',
     '## Open-source portfolio',
     '',
