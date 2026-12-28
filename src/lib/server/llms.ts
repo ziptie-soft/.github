@@ -1,4 +1,10 @@
-import { featured, more, type Project } from '#lib/data/projects.js';
+import {
+  DEPENDENT_REPOS,
+  featured,
+  more,
+  usedBy,
+  type Project,
+} from '#lib/data/projects.js';
 import {
   CONTACT_EMAIL,
   SINCE,
@@ -44,6 +50,12 @@ export function llmsTxt(): string {
       (s) => `- [${s.title}](${SITE_URL}#services): ${s.summary}`,
     ),
     '',
+    '## Used by',
+    '',
+    `${DEPENDENT_REPOS} public GitHub repositories depend on ZipTie Soft open source (GitHub dependency graph). Notable dependents:`,
+    '',
+    ...usedBy.map((d) => `- [${d.name}](${d.url}) (via ${d.via})`),
+    '',
     '## Selected open source',
     '',
     ...featured.map(projectLine),
@@ -85,6 +97,12 @@ export function llmsFullTxt(): string {
     '## Expertise',
     '',
     ...expertise.map((g) => `- **${g.title}:** ${g.items.join(', ')}`),
+    '',
+    '## Used by',
+    '',
+    `${DEPENDENT_REPOS} public GitHub repositories depend on ZipTie Soft open source (GitHub dependency graph). Notable dependents:`,
+    '',
+    ...usedBy.map((d) => `- [${d.name}](${d.url}) (via ${d.via})`),
     '',
     '## Open-source portfolio',
     '',

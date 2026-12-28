@@ -1,7 +1,12 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import Logo from '#lib/components/Logo.svelte';
-  import { featured, more } from '#lib/data/projects.js';
+  import {
+    DEPENDENT_REPOS,
+    featured,
+    more,
+    usedBy,
+  } from '#lib/data/projects.js';
   import {
     CONTACT_EMAIL,
     SINCE,
@@ -33,8 +38,8 @@
 
   const facts = [
     { value: String(SINCE), label: 'Building software since' },
-    { value: `${YEARS}+`, label: 'Years of engineering' },
     { value: 'Millions', label: 'npm downloads every month' },
+    { value: DEPENDENT_REPOS, label: 'GitHub repos depend on our code' },
     {
       value: `${featured.length + more.length}+`,
       label: 'Open-source projects',
@@ -124,6 +129,19 @@
         </div>
       {/each}
     </dl>
+
+    <div class="used-by">
+      <p class="used-by-label mono">Our open source runs inside</p>
+      <ul>
+        {#each usedBy as d (d.name)}
+          <li>
+            <a href={d.url} rel="noopener" title="Depends on {d.via}">
+              {d.name}
+            </a>
+          </li>
+        {/each}
+      </ul>
+    </div>
   </section>
 
   <!-- Services -->
@@ -522,6 +540,38 @@
     .facts {
       grid-template-columns: repeat(2, 1fr);
     }
+  }
+
+  .used-by {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .used-by-label {
+    color: var(--muted);
+  }
+
+  .used-by ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .used-by a {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .used-by a:hover {
+    color: var(--accent);
   }
 
   /* Sections */

@@ -209,7 +209,7 @@ export const faq: readonly Faq[] = [
   },
   {
     q: 'How much experience is behind ZipTie Soft?',
-    a: `Professional software development since ${SINCE} — more than ${YEARS} years across several product companies — plus long-running open-source libraries such as fastify-metrics and node-object-hash that are downloaded millions of times a month on npm.`,
+    a: `Professional software development since ${SINCE} — more than ${YEARS} years across several product companies — plus long-running open-source libraries such as fastify-metrics and node-object-hash that are downloaded millions of times a month on npm and are dependencies of projects such as Gatsby, Plasmo, Supabase and FlowFuse.`,
   },
   {
     q: 'Which technologies do you work with?',
