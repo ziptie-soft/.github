@@ -112,9 +112,10 @@
     </h1>
     <p class="lead">
       {company.name} designs, builds and rescues backend systems, web
-      applications and developer tooling. More than {YEARS} years of hands-on
-      engineering, open-source libraries used by millions, and a habit of
-      finding the simplest thing that actually works.
+      applications and developer tooling — and runs them on infrastructure tuned
+      for cost and performance. More than {YEARS} years of hands-on engineering,
+      open-source libraries used by millions, and a habit of finding the
+      simplest thing that actually works.
     </p>
     <div class="actions">
       <a class="button" href="#contact">Discuss your project</a>

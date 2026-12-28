@@ -10,7 +10,7 @@ export const company = {
   description:
     'ZipTie Soft is an independent software engineering studio. We design, build and rescue backend systems, web applications and developer tooling — with more than a decade of hands-on engineering experience behind every engagement.',
   shortDescription:
-    'Independent software engineering studio: backend systems, web applications, developer tooling and DevOps, led by an engineer building software since 2012.',
+    'Independent software engineering studio: backend, web apps, developer tooling and cost-efficient production infrastructure, led by an engineer building software since 2012.',
   /** Year the founder started building software professionally. */
   careerStart: 2012,
   /** Year the studio itself was founded. */
@@ -54,6 +54,18 @@ export const services: readonly Service[] = [
     ],
   },
   {
+    id: 'devops',
+    title: 'DevOps & production infrastructure',
+    summary:
+      'We take your project all the way to live: infrastructure, deployments and monitoring, tuned so you pay for what you need and it stays fast under real load.',
+    points: [
+      'Production infrastructure set up as code, ready to scale',
+      'Cost optimisation: right-sized resources, no idle spend',
+      'Performance, reliability and observability (Prometheus, Grafana)',
+      'CI/CD, signed releases and supply-chain security',
+    ],
+  },
+  {
     id: 'backend',
     title: 'Backend & APIs',
     summary:
@@ -84,17 +96,6 @@ export const services: readonly Service[] = [
       'Rust CLIs and background daemons',
       'Linux (KDE Plasma, Wayland) and macOS integrations',
       'AI coding-agent tooling and automation',
-    ],
-  },
-  {
-    id: 'devops',
-    title: 'DevOps, CI/CD & supply chain',
-    summary:
-      'Pipelines you can trust: reproducible builds, pinned dependencies, signed releases and deployments that just happen.',
-    points: [
-      'GitHub Actions, release automation',
-      'Signed packages, APT/DNF repositories, SBOMs',
-      'Docker images, Prometheus metrics, observability',
     ],
   },
   {
@@ -175,7 +176,7 @@ export const expertise: readonly SkillGroup[] = [
     ],
   },
   {
-    title: 'Infrastructure',
+    title: 'DevOps & infrastructure',
     items: [
       'GitHub Actions',
       'Docker',
@@ -183,6 +184,9 @@ export const expertise: readonly SkillGroup[] = [
       'Linux packaging (deb, rpm)',
       'OpenPGP signing',
       'GitHub Pages',
+      'Infrastructure as code',
+      'Cloud cost optimisation',
+      'Load testing & capacity planning',
     ],
   },
   {
@@ -205,7 +209,7 @@ export interface Faq {
 export const faq: readonly Faq[] = [
   {
     q: 'What does ZipTie Soft do?',
-    a: 'ZipTie Soft is an independent software engineering studio. We build and maintain backend services, web applications, developer tools and CI/CD pipelines, and we help teams untangle hard technical problems.',
+    a: 'ZipTie Soft is an independent software engineering studio. We build and maintain backend services, web applications and developer tools, run the production infrastructure behind them, and we help teams untangle hard technical problems.',
   },
   {
     q: 'How much experience is behind ZipTie Soft?',
@@ -214,6 +218,10 @@ export const faq: readonly Faq[] = [
   {
     q: 'Which technologies do you work with?',
     a: 'Mainly TypeScript and Node.js (Fastify) for backends, Svelte and SvelteKit for the web, Rust and Swift for tooling and native apps, and GitHub Actions, Docker and Prometheus for delivery and operations.',
+  },
+  {
+    q: 'Can you run the infrastructure for my project too?',
+    a: 'Yes. Besides writing the software, ZipTie Soft sets up and runs the production infrastructure behind it: environments, CI/CD, deployments, monitoring and alerting. We size it for your real load and budget, then keep tuning cost, performance and reliability as the project grows — so you are not paying for idle capacity or firefighting outages.',
   },
   {
     q: 'Why hire engineers when AI can write the code?',
