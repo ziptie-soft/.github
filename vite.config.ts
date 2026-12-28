@@ -7,10 +7,10 @@ import { defineConfig } from 'vite';
 // as /.github, or a custom domain. Must start with `/` and not end with one.
 const basePath = process.env['BASE_PATH'] ?? '';
 // Canonical site URL: canonical links, JSON-LD, sitemap. Every deployment
-// (including the mirror under ziptie-soft.github.io/.github/) points here, so
+// (including the mirror under ziptie.software/.github/) points here, so
 // search engines index one copy. Empty means "use the primary site".
 const siteOrigin = (
-  process.env['SITE_URL'] || 'https://ziptie-soft.github.io'
+  process.env['SITE_URL'] || 'https://ziptie.software'
 ).replace(/\/+$/, '');
 
 if (basePath !== '' && !/^\/[^/].*[^/]$|^\/[^/]$/.test(basePath)) {
@@ -67,6 +67,8 @@ export default defineConfig({
           '/llms-full.txt',
           '/.well-known/llms.txt',
           '/.well-known/security.txt',
+          '/.well-known/api-catalog',
+          '/openapi.json',
         ],
         handleHttpError: 'fail',
       },

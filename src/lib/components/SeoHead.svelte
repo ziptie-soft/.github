@@ -64,6 +64,11 @@
   <meta name="author" content={company.name} />
   <link rel="license" href={contentLicense.url} />
   <link
+    rel="api-catalog"
+    type="application/linkset+json"
+    href={resolve('/.well-known/api-catalog')}
+  />
+  <link
     rel="alternate"
     type="text/plain"
     title="LLM summary"
