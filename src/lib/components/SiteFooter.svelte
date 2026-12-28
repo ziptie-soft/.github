@@ -1,6 +1,6 @@
 <script lang="ts">
   import Logo from '#lib/components/Logo.svelte';
-  import { company } from '#lib/data/site.js';
+  import { company, contentLicense } from '#lib/data/site.js';
   import { t } from '#lib/i18n/index.js';
   import type { Locale } from '#lib/i18n/locales.js';
 
@@ -15,6 +15,12 @@
   <div class="container foot">
     <p class="brand"><Logo size={20} /> <span>{company.name}</span></p>
     <p class="mono">© {years} {company.name}. {t(locale).company.workMode}.</p>
+    <p class="legal">
+      {t(locale).ui.contentLicense}
+      <a href={contentLicense.url} rel="license noopener">
+        {contentLicense.name}
+      </a>. {t(locale).ui.trademarks}
+    </p>
   </div>
 </footer>
 
@@ -31,6 +37,15 @@
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
+  }
+
+  .legal {
+    flex-basis: 100%;
+    font-size: 0.8125rem;
+  }
+
+  .legal a {
+    color: inherit;
   }
 
   .brand {

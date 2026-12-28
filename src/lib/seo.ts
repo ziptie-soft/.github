@@ -1,5 +1,11 @@
 import { allProjects, type Project } from '#lib/data/projects.js';
-import { CONTACT_EMAIL, SITE_URL, clients, company } from '#lib/data/site.js';
+import {
+  CONTACT_EMAIL,
+  SITE_URL,
+  clients,
+  company,
+  contentLicense,
+} from '#lib/data/site.js';
 import { t } from '#lib/i18n/index.js';
 import { localeInfo, locales, type Locale } from '#lib/i18n/locales.js';
 import { absUrl } from '#lib/urls.js';
@@ -88,6 +94,9 @@ const website = (): Record<string, unknown> => ({
   'name': company.name,
   'inLanguage': locales,
   'publisher': { '@id': orgId },
+  'copyrightHolder': { '@id': orgId },
+  'copyrightYear': company.foundingYear,
+  'license': contentLicense.url,
 });
 
 const sourceCode = (locale: Locale, p: Project): Record<string, unknown> => ({

@@ -34,6 +34,9 @@ export const es: Messages = {
     stack: 'Tecnologías',
     source: 'Código fuente',
     website: 'Sitio web',
+    contentLicense: 'Contenido bajo licencia',
+    trademarks:
+      'Los logotipos y marcas pertenecen a sus respectivos propietarios.',
   },
   hero: {
     eyebrow: 'Estudio independiente de ingeniería de software',
@@ -374,10 +377,6 @@ export const es: Messages = {
     },
     'fastify-rbac': {
       description: 'Plugin de control de acceso basado en roles para Fastify.',
-    },
-    'gulp-version-append': {
-      description:
-        'Plugin de Gulp que añade la versión del paquete a las URL de los recursos estáticos para invalidar la caché.',
     },
   },
   notFound: {

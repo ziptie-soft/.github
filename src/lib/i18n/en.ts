@@ -34,6 +34,8 @@ export const en: Messages = {
     stack: 'Stack',
     source: 'Source',
     website: 'Website',
+    contentLicense: 'Content licensed under',
+    trademarks: 'Logos and trademarks belong to their respective owners.',
   },
   hero: {
     eyebrow: 'Independent software engineering studio',
@@ -373,10 +375,6 @@ export const en: Messages = {
     },
     'fastify-rbac': {
       description: 'Role-based access control plugin for Fastify.',
-    },
-    'gulp-version-append': {
-      description:
-        'Gulp plugin that appends the package version to static asset URLs for cache busting.',
     },
   },
   notFound: {

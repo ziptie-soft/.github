@@ -19,7 +19,6 @@ export const projectIds = [
   'calmemo',
   'hass-airmaster7plus',
   'fastify-rbac',
-  'gulp-version-append',
 ] as const;
 
 export type ProjectId = (typeof projectIds)[number];
@@ -161,14 +160,6 @@ export const more: readonly Project[] = [
     repo: gh('SkeLLLa/fastify-rbac'),
     npm: 'fastify-rbac',
     stack: ['TypeScript', 'Fastify'],
-  },
-  {
-    id: 'gulp-version-append',
-    name: 'gulp-version-append',
-    language: 'JavaScript',
-    repo: gh('SkeLLLa/gulp-version-append'),
-    npm: 'gulp-version-append',
-    stack: ['JavaScript'],
   },
 ];
 

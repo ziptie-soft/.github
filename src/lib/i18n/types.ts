@@ -66,6 +66,9 @@ export interface Messages {
     stack: string;
     source: string;
     website: string;
+    /** Footer: "Content licensed under CC BY 4.0" — the license name is appended as a link. */
+    contentLicense: string;
+    trademarks: string;
   };
   hero: {
     eyebrow: string;

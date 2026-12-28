@@ -17,6 +17,12 @@ export const company = {
   },
 } as const;
 
+/** Website content license. Code is MIT (see LICENSE); logos are excluded. */
+export const contentLicense = {
+  name: 'CC BY 4.0',
+  url: 'https://creativecommons.org/licenses/by/4.0/',
+} as const;
+
 export const SINCE = company.careerStart;
 export const YEARS = new Date().getFullYear() - SINCE;
 

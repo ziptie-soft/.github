@@ -12,6 +12,7 @@ import {
   YEARS,
   clients,
   company,
+  contentLicense,
 } from '#lib/data/site.js';
 import { t } from '#lib/i18n/index.js';
 import {
@@ -50,6 +51,9 @@ const clientsLine = (): string =>
 
 const languageLines = (): string[] =>
   locales.map((l) => `- [${localeInfo[l].name}](${absUrl(l)})`);
+
+const licenseLine = (): string =>
+  `Content license: [${contentLicense.name}](${contentLicense.url}) — reuse and quote with attribution to ${company.name} (${SITE_URL}). Logos and trademarks are excluded.`;
 
 const contactLines = (): string[] => [
   ...(CONTACT_EMAIL ? [`- E-mail: ${CONTACT_EMAIL}`] : []),
@@ -97,6 +101,10 @@ export function llmsTxt(): string {
     '## Contact',
     '',
     ...contactLines(),
+    '',
+    '## License',
+    '',
+    licenseLine(),
     '',
   ].join('\n');
 }
@@ -152,6 +160,10 @@ export function llmsFullTxt(): string {
     '## Contact',
     '',
     ...contactLines(),
+    '',
+    '## License',
+    '',
+    licenseLine(),
     '',
   ].join('\n');
 }

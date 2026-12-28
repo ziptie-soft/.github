@@ -1,14 +1,15 @@
 <script lang="ts">
-  import { resolve } from '$app/paths';
-  import { SITE_URL, company } from '#lib/data/site.js';
+  import { asset, resolve } from '$app/paths';
+  import { SITE_URL, company, contentLicense } from '#lib/data/site.js';
   import {
     defaultLocale,
     localeInfo,
     locales,
+    prefixedLocales,
     type Locale,
   } from '#lib/i18n/locales.js';
   import { serializeJsonLd } from '#lib/seo.js';
-  import { absUrl } from '#lib/urls.js';
+  import { absUrl, href } from '#lib/urls.js';
 
   let {
     locale,
@@ -29,6 +30,13 @@
 
   const canonical = $derived(absUrl(locale, rest));
   const ogImage = `${SITE_URL}og-image.png`;
+  /** Browser-language redirect, only on default-locale pages (see static/locale-redirect.js). */
+  const redirect = $derived(
+    locale === defaultLocale
+      ? `<script src="${asset('locale-redirect.js')}" data-home="${href(defaultLocale)}" data-locales="${prefixedLocales.join(',')}"></` +
+          'script>'
+      : '',
+  );
   const script = $derived(
     `<script type="application/ld+json">${serializeJsonLd(jsonLd)}</` +
       'script>',
@@ -36,6 +44,8 @@
 </script>
 
 <svelte:head>
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static same-origin script tag built at prerender -->
+  {@html redirect}
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -52,6 +62,7 @@
     content="index, follow, max-image-preview:large, max-snippet:-1"
   />
   <meta name="author" content={company.name} />
+  <link rel="license" href={contentLicense.url} />
   <link
     rel="alternate"
     type="text/plain"
