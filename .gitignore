@@ -1,8 +1,0 @@
-node_modules/
-build/
-.svelte-kit/
-*.log
-.env
-.env.*
-.DS_Store
-.serena/

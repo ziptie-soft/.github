@@ -1,19 +1,8 @@
-# ZipTie Soft
+# ZipTie Soft — organisation files
 
-Independent software engineering studio. We design, build and run backend
-systems, web applications, developer tooling and the production infrastructure
-behind them, tuned for cost and performance.
+This repository holds the public profile and the shared policies of the
+[ZipTie Soft](https://ziptie.software/) GitHub organisation.
 
-Software development since 2012, open-source libraries downloaded millions of
-times a month, and a habit of finding the simplest thing that actually works.
-
-- Website: <https://ziptie.software/>
-- Open source: <https://github.com/ziptie-soft> and <https://github.com/SkeLLLa>
-- Available in English, Español, Deutsch, Français and Polski
-
-## License
-
-Website text and images: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-— share and adapt with attribution to ZipTie Soft. Source code: [MIT](LICENSE).
-The ZipTie Soft butterfly logo and client logos are trademarks of their owners
-and are not covered by either license.
+- 🌐 Website: [ziptie.software](https://ziptie.software/)
+- 🧩 Website source: [ziptie-soft/ziptie-soft.github.io](https://github.com/ziptie-soft/ziptie-soft.github.io)
+- 🔐 Reporting a security issue: see [SECURITY.md](SECURITY.md)
