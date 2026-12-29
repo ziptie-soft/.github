@@ -9,7 +9,7 @@ times a month, and a habit of finding the simplest thing that actually works.
 
 - Website: <https://ziptie.software/>
 - Open source: <https://github.com/ziptie-soft> and <https://github.com/SkeLLLa>
-- Available in English, Español, Deutsch and Français
+- Available in English, Español, Deutsch, Français and Polski
 
 ## License
 

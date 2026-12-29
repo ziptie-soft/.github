@@ -1,7 +1,20 @@
 import { allProjects, type Project } from '#lib/data/projects.js';
-import { SITE_URL, clients, company, contentLicense } from '#lib/data/site.js';
+import {
+  SITE_URL,
+  clients,
+  company,
+  contentLicense,
+  legalEntity,
+} from '#lib/data/site.js';
 import { t } from '#lib/i18n/index.js';
 import { localeInfo, locales, type Locale } from '#lib/i18n/locales.js';
+import {
+  legalBreadcrumbs,
+  legalDescription,
+  legalRest,
+  legalTitle,
+  type LegalPage,
+} from '#lib/legal.js';
 import { absUrl } from '#lib/urls.js';
 
 /** Language-independent node IDs, shared by every localised page. */
@@ -24,6 +37,11 @@ function organization(locale: Locale): Record<string, unknown> {
     '@type': 'Organization',
     '@id': orgId,
     'name': company.name,
+    // Owner, address and tax IDs are deliberately left out (see #lib/legal.js).
+    'address': {
+      '@type': 'PostalAddress',
+      'addressCountry': legalEntity.address.country,
+    },
     'foundingDate': String(company.foundingYear),
     'url': SITE_URL,
     'logo': `${SITE_URL}icon-512.png`,
@@ -201,4 +219,41 @@ export function projectJsonLd(
 /** Serialises JSON-LD for an inline <script>, escaping `<` so content can never close the tag. */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replaceAll('<', String.raw`\u003c`);
+}
+
+/** schema.org graph for the legal notice or privacy page. */
+export function legalJsonLd(
+  locale: Locale,
+  page: LegalPage,
+): Record<string, unknown> {
+  const url = absUrl(locale, legalRest(page));
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        'url': url,
+        'name': legalTitle(locale, page),
+        'description': legalDescription(locale, page),
+        'isPartOf': { '@id': siteId },
+        'about': { '@id': orgId },
+        'inLanguage': locale,
+        'dateModified': legalEntity.revised,
+        'breadcrumb': { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        'itemListElement': legalBreadcrumbs(locale, page).map((b, i) => ({
+          '@type': 'ListItem',
+          'position': i + 1,
+          'name': b.name,
+          'item': b.url,
+        })),
+      },
+      website(),
+      organization(locale),
+    ],
+  };
 }

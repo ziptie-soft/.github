@@ -1,5 +1,5 @@
 /** Supported locales. English is the default and lives at the site root; the others under /<locale>/. */
-export const locales = ['en', 'es', 'de', 'fr'] as const;
+export const locales = ['en', 'es', 'de', 'fr', 'pl'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale = 'en' satisfies Locale;
 
@@ -11,6 +11,7 @@ export const localeInfo: Record<
   es: { name: 'Español', english: 'Spanish', ogLocale: 'es_ES' },
   de: { name: 'Deutsch', english: 'German', ogLocale: 'de_DE' },
   fr: { name: 'Français', english: 'French', ogLocale: 'fr_FR' },
+  pl: { name: 'Polski', english: 'Polish', ogLocale: 'pl_PL' },
 };
 
 export const isLocale = (value: unknown): value is Locale =>

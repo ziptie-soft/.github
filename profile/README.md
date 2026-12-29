@@ -5,7 +5,7 @@ building backend systems, web applications, developer tooling and the
 cost-efficient production infrastructure behind them — with hands-on
 engineering experience going back to 2012.
 
-🌐 **[ziptie.software](https://ziptie.software/)**: services, expertise and portfolio (English, Español, Deutsch, Français)
+🌐 **[ziptie.software](https://ziptie.software/)**: services, expertise and portfolio (English, Español, Deutsch, Français, Polski)
 
 ## Open source
 

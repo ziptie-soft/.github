@@ -58,6 +58,8 @@ const contactLines = (): string[] => [
   `- E-mail: shown in the contact section of ${SITE_URL}#contact (not published in plain text)`,
   `- GitHub (founder): ${company.founder.github}`,
   `- GitHub (organisation): ${company.github}`,
+  `- Legal notice (business details, VAT ID): ${SITE_URL}legal/`,
+  `- Privacy notice: ${SITE_URL}privacy/`,
 ];
 
 /** Short llms.txt: what the site is, and where the facts live. https://llmstxt.org */

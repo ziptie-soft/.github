@@ -1,8 +1,9 @@
 <script lang="ts">
   import Logo from '#lib/components/Logo.svelte';
   import { company, contentLicense } from '#lib/data/site.js';
-  import { t } from '#lib/i18n/index.js';
+  import { t, tLegal } from '#lib/i18n/index.js';
   import type { Locale } from '#lib/i18n/locales.js';
+  import { href } from '#lib/urls.js';
 
   let { locale }: { locale: Locale } = $props();
 
@@ -21,6 +22,14 @@
         {contentLicense.name}
       </a>. {t(locale).ui.trademarks}
     </p>
+    <ul class="links">
+      <li>
+        <a href={href(locale, 'legal/')}>{tLegal(locale).links.notice}</a>
+      </li>
+      <li>
+        <a href={href(locale, 'privacy/')}>{tLegal(locale).links.privacy}</a>
+      </li>
+    </ul>
   </div>
 </footer>
 
@@ -44,8 +53,18 @@
     font-size: 0.8125rem;
   }
 
-  .legal a {
+  .legal a,
+  .links a {
     color: inherit;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    padding: 0;
+    font-size: 0.8125rem;
   }
 
   .brand {

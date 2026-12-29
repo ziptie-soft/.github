@@ -17,6 +17,7 @@
     description,
     rest = '',
     ogType = 'website',
+    noindex = false,
     jsonLd,
   }: {
     locale: Locale;
@@ -25,6 +26,8 @@
     /** Path below the locale root, e.g. `work/memoru/`; same for every locale. */
     rest?: string;
     ogType?: string;
+    /** Keep the page out of search results (legal pages carrying personal data). */
+    noindex?: boolean;
     jsonLd: unknown;
   } = $props();
 
@@ -37,6 +40,8 @@
           'script>'
       : '',
   );
+  /** Assembles the obfuscated e-mail and legal details (static/reveal.js). */
+  const reveal = `<script src="${asset('reveal.js')}" defer>${['</', 'script>'].join('')}`;
   const script = $derived(
     `<script type="application/ld+json">${serializeJsonLd(jsonLd)}</` +
       'script>',
@@ -46,6 +51,8 @@
 <svelte:head>
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- static same-origin script tag built at prerender -->
   {@html redirect}
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static same-origin script tag -->
+  {@html reveal}
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -59,7 +66,11 @@
   />
   <meta
     name="robots"
-    content="index, follow, max-image-preview:large, max-snippet:-1"
+    content={
+      noindex
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1'
+    }
   />
   <meta name="author" content={company.name} />
   <link rel="license" href={contentLicense.url} />

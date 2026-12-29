@@ -12,13 +12,21 @@ import {
   type Project,
 } from '#lib/data/projects.js';
 import { SINCE, clients, company, contentLicense } from '#lib/data/site.js';
-import { t } from '#lib/i18n/index.js';
+import { t, tLegal } from '#lib/i18n/index.js';
 import {
   formatCompact,
   formatNumber,
   locales,
   type Locale,
 } from '#lib/i18n/locales.js';
+import {
+  entityRows,
+  formatRevised,
+  legalDescription,
+  legalRest,
+  legalTitle,
+  type LegalPage,
+} from '#lib/legal.js';
 import { projectRest } from '#lib/seo.js';
 import { absUrl } from '#lib/urls.js';
 
@@ -45,10 +53,13 @@ function frontMatter(
 
 function footer(locale: Locale): string[] {
   const m = t(locale);
+  const l = tLegal(locale).links;
   return [
     '---',
     '',
     `${m.ui.contentLicense} [${contentLicense.name}](${contentLicense.url}). ${m.ui.trademarks}`,
+    '',
+    `[${l.notice}](${absUrl(locale, legalRest('legal'))}) · [${l.privacy}](${absUrl(locale, legalRest('privacy'))})`,
     '',
   ];
 }
@@ -208,6 +219,51 @@ export function projectMarkdown(locale: Locale, p: Project): string {
       .filter((o) => o.id !== p.id)
       .map((o) => `- [${o.name}](${absUrl(locale, projectRest(o))})`),
     '',
+    ...footer(locale),
+  ].join('\n');
+}
+
+/** Legal notice or privacy page as Markdown (the e-mail stays on the HTML page). */
+export function legalMarkdown(locale: Locale, page: LegalPage): string {
+  const m = t(locale);
+  const l = tLegal(locale);
+  const title = legalTitle(locale, page);
+  const home = absUrl(locale);
+  const email = `[${m.contact.email}](${absUrl(locale, legalRest(page))})`;
+  const intro =
+    page === 'legal'
+      ? [
+          ...entityRows(locale).map(
+            (r) => `- **${r.label}:** ${r.private ? l.onPage : r.value}`,
+          ),
+          `- **${l.notice.labels.contact}:** ${email} · [${m.contact.org}](${company.github})`,
+        ]
+      : [
+          `## ${l.privacy.controllerTitle}`,
+          '',
+          l.privacy.controllerText,
+          '',
+          `${company.name}: [${l.links.notice}](${absUrl(locale, legalRest('legal'))}) (${l.onPage}). ${email}`,
+        ];
+  const sections = page === 'legal' ? l.notice.sections : l.privacy.sections;
+  return [
+    ...frontMatter(
+      locale,
+      legalRest(page),
+      `${title} · ${company.name}`,
+      legalDescription(locale, page),
+    ),
+    `[${m.ui.home}](${home}) / ${title}`,
+    '',
+    `# ${title}`,
+    '',
+    `${l.revised}: ${formatRevised(locale)}`,
+    '',
+    ...intro,
+    '',
+    ...sections.flatMap((s) =>
+      [`## ${s.title}`, ''].concat(s.body.flatMap((b) => [b, ''])),
+    ),
     ...footer(locale),
   ].join('\n');
 }

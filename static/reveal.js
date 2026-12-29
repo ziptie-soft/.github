@@ -1,6 +1,6 @@
-// Reveals the contact e-mail for people while keeping it out of the HTML that
-// spam harvesters scrape: the page carries only the reversed user and domain
-// parts in data attributes, and the address is assembled here.
+// Reveals details for people while keeping them out of the HTML that spam
+// and data harvesters scrape: the page carries only reversed strings in data
+// attributes, and they are assembled here.
 (() => {
   const reverse = (s) => [...s].reverse().join('');
   for (const el of document.querySelectorAll('a[data-email-u][data-email-d]')) {
@@ -8,5 +8,8 @@
     el.href = `mailto:${address}`;
     el.textContent = address;
     el.removeAttribute('rel');
+  }
+  for (const el of document.querySelectorAll('[data-reveal]')) {
+    el.textContent = reverse(el.dataset.reveal);
   }
 })();

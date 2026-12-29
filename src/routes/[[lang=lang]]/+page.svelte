@@ -1,5 +1,6 @@
 <script lang="ts">
   import ClientsCarousel from '#lib/components/ClientsCarousel.svelte';
+  import EmailLink from '#lib/components/EmailLink.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import SiteFooter from '#lib/components/SiteFooter.svelte';
   import SiteHeader from '#lib/components/SiteHeader.svelte';
@@ -9,8 +10,7 @@
     more,
     usedBy,
   } from '#lib/data/projects.js';
-  import { asset } from '$app/paths';
-  import { SINCE, clients, company, contactEmail } from '#lib/data/site.js';
+  import { SINCE, clients, company } from '#lib/data/site.js';
   import { t } from '#lib/i18n/index.js';
   import { formatCompact, formatNumber } from '#lib/i18n/locales.js';
   import { homeJsonLd, projectRest } from '#lib/seo.js';
@@ -37,10 +37,6 @@
   ]);
 
   const n = (i: number): string => String(i).padStart(2, '0');
-  const reverse = (v: string): string => [...v].toReversed().join('');
-  // Split so the literal can't close this <script> block.
-  const scriptEnd = ['</', 'script>'].join('');
-  const emailScript = `<script src="${asset('contact-email.js')}" defer>${scriptEnd}`;
 </script>
 
 <SeoHead
@@ -49,11 +45,6 @@
   description={m.meta.description}
   jsonLd={homeJsonLd(locale)}
 />
-
-<svelte:head>
-  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static same-origin script tag -->
-  {@html emailScript}
-</svelte:head>
 
 <SiteHeader {locale} onHome />
 
@@ -282,16 +273,7 @@
     <h2 id="contact-title">{m.contact.title}</h2>
     <p class="section-lead">{m.contact.lead}</p>
     <div class="actions">
-      <!-- Address assembled by static/contact-email.js; without JS this links to GitHub. -->
-      <a
-        class="button"
-        href={company.founder.github}
-        rel="noopener"
-        data-email-u={reverse(contactEmail.user)}
-        data-email-d={reverse(contactEmail.domain)}
-      >
-        {m.contact.email}
-      </a>
+      <EmailLink class="button" label={m.contact.email} />
       <a class="button ghost" href={company.founder.github} rel="noopener">
         {m.contact.github}
       </a>

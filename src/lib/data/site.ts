@@ -4,7 +4,7 @@ export const SITE_URL = __SITE_URL__;
 
 /**
  * Contact e-mail, kept out of every crawlable file: the HTML carries only the
- * reversed parts and static/contact-email.js assembles the address in the
+ * reversed parts and static/reveal.js assembles the address in the
  * browser. Never interpolate the full address into markup, JSON-LD, llms.txt
  * or Markdown.
  */
@@ -25,6 +25,32 @@ export const company = {
     github: 'https://github.com/SkeLLLa',
     npm: 'https://www.npmjs.com/~m03geek',
   },
+} as const;
+
+/**
+ * Business behind the site, as registered in Poland (CEIDG sole
+ * proprietorship; confirmed in VIES). Shown on the legal notice and as the
+ * data controller in the privacy notice.
+ *
+ * Personal fields are stored reversed (by code point; read them through
+ * `legalDetails()` in #lib/legal.js) so the plain values never appear in any
+ * built file, including the client bundle that embeds this module. To edit,
+ * reverse the new value: `[...'value'].reverse().join('')`.
+ */
+export const legalEntity = {
+  owner: 'voneruK rdnaskelO',
+  address: {
+    street: '32/6 yhcuaZ ajezrdnA .lu',
+    postalCode: '432-13',
+    city: 'wókarK',
+    country: 'PL',
+  },
+  nip: '9500052776',
+  vatEu: '9500052776LP',
+  /** e-Doręczenia address (AE:PL-…), reversed like the fields above; shown when set. */
+  eDelivery: undefined as string | undefined,
+  /** Date the legal and privacy texts were last revised (ISO). */
+  revised: '2026-12-29',
 } as const;
 
 /** Website content license. Code is MIT (see LICENSE); logos are excluded. */

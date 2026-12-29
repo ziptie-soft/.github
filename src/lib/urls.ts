@@ -17,6 +17,10 @@ export function href(locale: Locale, rest = ''): string {
   const lang = langParam(locale);
   const params = lang ? { lang } : {};
   if (rest === '') return slash(resolve('/[[lang=lang]]', params));
+  if (rest === 'legal/') return slash(resolve('/[[lang=lang]]/legal', params));
+  if (rest === 'privacy/') {
+    return slash(resolve('/[[lang=lang]]/privacy', params));
+  }
   const slug = PROJECT.exec(rest)?.[1];
   if (slug) {
     return slash(resolve('/[[lang=lang]]/work/[slug]', { ...params, slug }));
