@@ -92,6 +92,8 @@ export interface Messages {
   };
   clients: {
     label: string;
+    /** Toggle that stops the logo animation (WCAG 2.2.2). */
+    pause: string;
   };
   services: SectionHead & { items: readonly Service[] };
   approach: SectionHead & { steps: readonly Step[] };

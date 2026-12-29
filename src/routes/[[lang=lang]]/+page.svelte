@@ -102,7 +102,7 @@
   </section>
 
   {#if clients.length > 0}
-    <ClientsCarousel label={m.clients.label} />
+    <ClientsCarousel label={m.clients.label} pause={m.clients.pause} />
   {/if}
 
   <!-- Services -->

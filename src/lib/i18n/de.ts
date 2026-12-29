@@ -58,6 +58,7 @@ export const de: Messages = {
   },
   clients: {
     label: 'Teams, für die wir gearbeitet haben',
+    pause: 'Animation anhalten',
   },
   services: {
     index: 'Leistungen',

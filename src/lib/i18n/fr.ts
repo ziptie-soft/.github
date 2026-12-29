@@ -59,6 +59,7 @@ export const fr: Messages = {
   },
   clients: {
     label: 'Ils nous ont fait confiance',
+    pause: 'Mettre en pause',
   },
   services: {
     index: 'Services',

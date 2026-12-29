@@ -2,7 +2,7 @@
   import { asset } from '$app/paths';
   import { clients } from '#lib/data/site.js';
 
-  let { label }: { label: string } = $props();
+  let { label, pause }: { label: string; pause: string } = $props();
 
   /**
    * Logos share roughly the same visual weight: wide wordmarks get shorter,
@@ -26,7 +26,14 @@
 </script>
 
 <section class="clients container" aria-labelledby="clients-title">
-  <h2 id="clients-title" class="label mono">{label}</h2>
+  <div class="head">
+    <h2 id="clients-title" class="label mono">{label}</h2>
+    <!-- CSS-only pause control (no JS): checking it stops the marquee. -->
+    <input id="clients-pause" class="pause-input" type="checkbox" />
+    <label for="clients-pause" class="pause mono">
+      <span aria-hidden="true" class="pause-icon"></span>{pause}
+    </label>
+  </div>
   <div class="viewport">
     <div class="track">
       {#each copies as copy (copy)}
@@ -57,13 +64,63 @@
     background-repeat: no-repeat;
   }
 
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
   .label {
     font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 1.75rem;
+  }
+
+  /* Visually hidden but focusable; the label is the visible control. */
+  .pause-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .pause {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .pause:hover {
+    color: var(--ink);
+  }
+
+  .pause-input:focus-visible + .pause {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+  }
+
+  /* Two bars when running ("pause"), a play triangle when paused. */
+  .pause-icon {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-inline: 3px solid currentColor;
+  }
+
+  .pause-input:checked + .pause .pause-icon {
+    border-inline-end: 0;
+    border-block: 0.3125rem solid transparent;
+    border-inline-start: 0.5rem solid currentColor;
+    width: 0;
+    height: 0;
   }
 
   .viewport {
@@ -86,7 +143,8 @@
   }
 
   .viewport:hover .track,
-  .viewport:focus-within .track {
+  .viewport:active .track,
+  .clients:has(.pause-input:checked) .track {
     animation-play-state: paused;
   }
 

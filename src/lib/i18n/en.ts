@@ -58,6 +58,7 @@ export const en: Messages = {
   },
   clients: {
     label: 'Teams we have delivered for',
+    pause: 'Pause animation',
   },
   services: {
     index: 'Services',

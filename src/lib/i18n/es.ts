@@ -59,6 +59,7 @@ export const es: Messages = {
   },
   clients: {
     label: 'Equipos para los que hemos trabajado',
+    pause: 'Pausar animación',
   },
   services: {
     index: 'Servicios',
